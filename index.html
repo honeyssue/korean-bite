@@ -657,9 +657,14 @@
     border-top: 1px solid var(--border);
     font-size: 11px;
     color: var(--muted);
-    text-align: center;
     line-height: 1.6;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
   }
+  footer .foot-dot { opacity: .6; }
   footer b { color: var(--text); font-weight: 800; }
   /* Arabic: no letter-spacing (it breaks joining) and no faux-caps */
   [dir="rtl"] .cat-badge,
@@ -730,7 +735,7 @@
   <div id="quizPane" style="display:none;"></div>
   <div id="votePane" style="display:none;"></div>
   <div class="tts-note" id="ttsNote">Tap 🔊 on any card to hear the Korean aloud.</div>
-  <footer><span class="iso" dir="ltr"><b>K-Bite</b> · 한국어 한입</span> · <span id="footNote">K-drama &amp; K-pop edition · v2</span></footer>
+  <footer dir="ltr"><span class="iso" dir="ltr"><b>K-Bite</b> · 한국어 한입</span><span class="foot-dot">·</span><span id="footNote">K-drama &amp; K-pop edition · v2</span></footer>
 </div>
 
 <script>
