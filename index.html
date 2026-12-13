@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>K-Bite · 한국어 한입 · كوري سريع</title>
-<meta name="description" content="K-Bite — Korean from K-dramas and K-pop. 28 core expressions in 4 stages plus a Be Melodramatic special, hunter ranks E to S, a daily mission and a 30-second boss rush, with Korean audio and English / Arabic translations. 한국어 한입">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="description" content="K-Bite — Korean from K-dramas and K-pop. 28 core expressions in 4 stages plus a Be Melodramatic special, hunter ranks E to S, a daily mission, a 30-second boss rush, and live 1:1 battles with a TOP-10 leaderboard, in English and Arabic. 한국어 한입">
 <meta name="theme-color" content="#1E3A5F">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -15,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="K-Bite">
 <meta property="og:type" content="website">
 <meta property="og:title" content="K-Bite · 한국어 한입 · كوري سريع">
-<meta property="og:description" content="K-Bite — 28 core Korean expressions in 4 stages plus a Be Melodramatic special. Hunter ranks E to S, daily mission, 30-second boss rush, English / Arabic.">
+<meta property="og:description" content="K-Bite — 28 core Korean expressions in 4 stages plus a Be Melodramatic special. Hunter ranks E to S, daily mission, 30-second boss rush, and 10-second 1:1 online battles. English / Arabic.">
 <meta property="og:image" content="icon-512.png">
 <meta name="twitter:card" content="summary">
 <style>
@@ -1091,6 +1092,246 @@
     .rank-badge { width: 50px; height: 50px; font-size: 24px; }
     .mode-btn { font-size: 12px; }
   }
+  /* ---------- v4 · battle, ranking, account sheet ---------- */
+  .tabs { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .tab-btn { font-size: 12px; padding: 9px 2px; }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 11px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-top .hero-badge { margin-bottom: 0; }
+  .profile-chip {
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+    background: rgba(255,255,255,.16);
+    color: #fff;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .profile-chip:active { transform: scale(.97); }
+  .profile-chip.on-light { background: var(--gold-bg); color: var(--gold); }
+
+  .battle-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .battle-title { font-size: 16px; font-weight: 900; letter-spacing: -.2px; }
+  .battle-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.55; }
+  .battle-note { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 9px; }
+  .battle-note.big { font-size: 13.5px; font-weight: 800; color: var(--text); margin-top: 14px; text-align: center; }
+  .battle-label {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 16px 0 7px;
+  }
+  .battle-who { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 11px; }
+  .battle-who-xp { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+  .battle-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 13px; }
+  .battle-btn {
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 8px;
+    font-size: 13.5px;
+    font-weight: 900;
+    font-family: inherit;
+    line-height: 1.25;
+    background: var(--primary);
+    color: var(--primary-text);
+    cursor: pointer;
+  }
+  .battle-btn:active { transform: scale(.985); }
+  .battle-btn.ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .battle-btn.wide { width: 100%; margin-top: 8px; }
+  .battle-btn:disabled { opacity: .55; cursor: default; }
+  .battle-join { display: flex; gap: 7px; }
+  .code-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 7px;
+    text-align: center;
+    font-family: inherit;
+  }
+  .code-input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .battle-join .battle-btn { padding: 12px 16px; flex-shrink: 0; }
+  .room-code {
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: 12px;
+    text-align: center;
+    color: var(--primary);
+    margin: 14px 0 10px;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .vs-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 7px;
+    align-items: stretch;
+    margin-top: 12px;
+  }
+  .fighter { background: var(--surface-2); border-radius: 13px; padding: 9px 10px; text-align: center; min-width: 0; }
+  .fighter.me { box-shadow: inset 0 0 0 1.5px var(--gold); }
+  .fighter-name {
+    font-size: 12px;
+    font-weight: 900;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .fighter-score { font-size: 23px; font-weight: 900; letter-spacing: -.5px; margin-top: 1px; }
+  .vs-mark { display: grid; place-items: center; font-size: 11px; font-weight: 900; color: var(--muted); }
+  .gauge { height: 6px; border-radius: 999px; background: rgba(120,130,150,.22); overflow: hidden; margin-top: 7px; }
+  .gauge > i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--primary-2), var(--primary)); transition: width .3s ease; }
+  .fighter.opp .gauge > i { background: linear-gradient(90deg, #F59E0B, #EF4444); }
+
+  .q-timer { display: flex; align-items: center; gap: 9px; margin: 13px 0 11px; }
+  .q-time-num { font-size: 13.5px; font-weight: 900; color: var(--gold); min-width: 48px; }
+  .q-time-track { flex: 1; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .q-time-fill { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #22C55E, #F59E0B); transition: width .1s linear; }
+  .q-time-fill.low { background: linear-gradient(90deg, #F59E0B, #EF4444); }
+  .battle-card .q-opts { margin-top: 12px; }
+  .battle-result-title { font-size: 21px; font-weight: 900; letter-spacing: -.4px; line-height: 1.3; text-align: center; margin-top: 4px; }
+  .battle-result-title.win { color: var(--ok); }
+  .battle-result-title.lose { color: var(--bad); }
+  .battle-xp {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--gold);
+    background: var(--gold-bg);
+    border-radius: 10px;
+    padding: 8px;
+  }
+
+  .lb-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .lb-refresh {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 11.5px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .lb-list { display: flex; flex-direction: column; gap: 6px; margin-top: 11px; }
+  .lb-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 8px 10px;
+  }
+  .lb-row.me { background: var(--gold-bg); box-shadow: inset 0 0 0 1.5px var(--gold); }
+  .lb-pos { width: 18px; text-align: center; font-size: 12px; font-weight: 900; color: var(--muted); flex-shrink: 0; }
+  .mini-rank {
+    width: 25px; height: 25px;
+    border-radius: 8px;
+    display: grid; place-items: center;
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .lb-name-wrap { flex: 1; min-width: 0; display: flex; align-items: center; gap: 5px; }
+  .lb-name { font-size: 13.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lb-you {
+    font-size: 10px;
+    font-weight: 900;
+    color: var(--gold);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 2px 6px;
+    flex-shrink: 0;
+  }
+  .lb-wins { font-size: 11px; font-weight: 800; color: var(--muted); flex-shrink: 0; }
+  .lb-xp { font-size: 12px; font-weight: 900; color: var(--text); flex-shrink: 0; min-width: 52px; text-align: end; }
+  .lb-empty { margin-top: 12px; font-size: 12.5px; color: var(--muted); text-align: center; line-height: 1.5; }
+
+  .sheet-card { max-width: 370px; text-align: start; }
+  .sheet-card .modal-title { text-align: center; font-size: 20px; }
+  .sheet-card .modal-note { text-align: center; }
+  .sheet-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 12px 13px;
+    font-size: 15px;
+    font-weight: 800;
+    font-family: inherit;
+    margin-top: 13px;
+  }
+  .sheet-input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .email-fields { margin-top: 8px; }
+  .email-fields .sheet-input { margin-top: 8px; font-size: 14px; font-weight: 700; }
+  .sheet-btn {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14.5px;
+    font-weight: 900;
+    font-family: inherit;
+    background: var(--primary);
+    color: var(--primary-text);
+    cursor: pointer;
+    margin-top: 9px;
+  }
+  .sheet-btn.ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 13px; font-weight: 800; }
+  .sheet-btn.link { background: transparent; color: var(--gold); border: 0; text-decoration: underline; font-size: 12.5px; }
+  .sheet-btn:disabled { opacity: .6; cursor: default; }
+  .sheet-msg { min-height: 16px; margin-top: 9px; font-size: 12px; font-weight: 800; color: var(--bad); text-align: center; line-height: 1.45; }
+  .modal-btn.ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 13.5px; margin-top: 8px; }
+
+  [dir="rtl"] .battle-label,
+  [dir="rtl"] .lb-you,
+  [dir="rtl"] .q-num,
+  [dir="rtl"] .battle-title { letter-spacing: 0; text-transform: none; }
+  [dir="rtl"] .lb-xp { text-align: left; }
+  [dir="rtl"] .code-input,
+  [dir="rtl"] .room-code { letter-spacing: normal; }
+  @media (max-width: 400px) {
+    .tab-btn { font-size: 11px; padding: 9px 1px; }
+    .battle-title { font-size: 15px; }
+    .room-code { font-size: 34px; letter-spacing: 9px; }
+    .fighter-score { font-size: 20px; }
+    .lb-wins { display: none; }
+  }
 </style>
 </head>
 <body dir="ltr">
@@ -1110,7 +1351,10 @@
   </header>
 
   <section class="hero">
-    <div class="hero-badge" id="heroBadge">28 EXPRESSIONS · 4 STAGES + SPECIAL</div>
+    <div class="hero-top">
+      <div class="hero-badge" id="heroBadge">28 EXPRESSIONS · 4 STAGES + SPECIAL</div>
+      <button class="profile-chip" id="profileChip" type="button" hidden></button>
+    </div>
     <h1 class="hero-title" id="heroTitle">From E-Rank to S-Rank Korean</h1>
     <p class="hero-sub" id="heroSub"></p>
     <div class="rank-row">
@@ -1144,12 +1388,14 @@
   <div class="tabs" role="tablist">
     <button class="tab-btn active" id="tabStudy" type="button" role="tab" aria-selected="true">📖 Cards</button>
     <button class="tab-btn" id="tabQuiz" type="button" role="tab" aria-selected="false">🎯 Quiz</button>
+    <button class="tab-btn" id="tabBattle" type="button" role="tab" aria-selected="false">⚔️ Battle</button>
     <button class="tab-btn" id="tabVote" type="button" role="tab" aria-selected="false">💜 Vote</button>
   </div>
 
   <div id="filterRow" class="ep-filter"></div>
   <div id="studyPane" class="cards"></div>
   <div id="quizPane" style="display:none;"></div>
+  <div id="battlePane" style="display:none;"></div>
   <div id="votePane" style="display:none;"></div>
   <div class="tts-note" id="ttsNote"></div>
   <footer dir="ltr"><span class="iso" dir="ltr"><b>K-Bite</b> · 한국어 한입</span><span class="foot-dot">·</span><span id="footNote">E→S edition · v3</span></footer>
@@ -1164,6 +1410,25 @@
     <div class="modal-sub" id="modalSub"></div>
     <div class="modal-note" id="modalNote"></div>
     <button class="modal-btn" id="modalBtn" type="button">Let's go</button>
+    <div id="modalExtra" hidden></div>
+  </div>
+</div>
+
+<div class="modal" id="nameModal" hidden>
+  <div class="modal-card sheet-card" role="dialog" aria-modal="true" aria-labelledby="nameTitle">
+    <div class="modal-title" id="nameTitle">Save your rank</div>
+    <div class="modal-note" id="nameSub"></div>
+    <input class="sheet-input" id="nameInput" type="text" maxlength="16" autocomplete="nickname" placeholder="Nickname" />
+    <div class="email-fields" id="emailFields" hidden>
+      <input class="sheet-input" id="emailInput" type="email" autocomplete="email" placeholder="you@email.com" />
+      <input class="sheet-input" id="passInput" type="password" autocomplete="current-password" placeholder="Password" />
+    </div>
+    <button class="sheet-btn" id="nameSave" type="button">Start in 1 second</button>
+    <button class="sheet-btn ghost" id="nameSignin" type="button" hidden>Sign in</button>
+    <button class="sheet-btn link" id="emailToggle" type="button">Link an email account</button>
+    <button class="sheet-btn ghost" id="nameClose" type="button">Later</button>
+    <div class="sheet-msg" id="nameMsg"></div>
+    <div class="modal-note" id="nameFoot"></div>
   </div>
 </div>
 
@@ -1172,7 +1437,7 @@
   "use strict";
 
   /* ------------------------------------------------------------------
-   *  Content — 24 core expressions, 4 stages
+   *  Content — 28 expressions, 4 stages + special
    * ------------------------------------------------------------------ */
   var WORDS = [
     /* ---- Stage 1 · Reactions & slang ---- */
@@ -1636,7 +1901,7 @@
       brandSub: "K-drama & K-pop Korean",
       heroBadge: "28 EXPRESSIONS · 4 STAGES + SPECIAL",
       heroTitle: "From E-Rank to S-Rank Korean",
-      heroSub: "28 core expressions in four stages, plus a Be Melodramatic special. Learn, clear today's mission, then beat the 30-second boss.",
+      heroSub: "28 core expressions in four stages, plus a Be Melodramatic special. Learn, clear today's mission, beat the 30-second boss — then battle players worldwide, 10 seconds a question.",
       rankE: "E-Rank", rankD: "D-Rank", rankC: "C-Rank", rankB: "B-Rank", rankA: "A-Rank", rankS: "S-Rank",
       xpLabel: "{a} / {b} XP",
       xpMax: "{a} XP · MAX",
@@ -1705,13 +1970,80 @@
       subTitle: "Learn Korean in 30 seconds a day",
       subSub: "New shorts from real dramas and songs — daily on YouTube",
       subCta: "Subscribe",
-      footNote: "E→S edition · v3"
+      footNote: "E→S edition · v4",
+      tabBattle: "⚔️ Battle",
+      btTitle: "1:1 Battle & Ranking",
+      btSub: "Both players get the same 5 questions, 10 seconds each. Answer fast for a speed bonus.",
+      btNickCta: "Choose a nickname and jump in (1 second)",
+      btNickCtaSub: "No password, no email. Your XP, rank and battle wins go on the global leaderboard.",
+      btCreate: "➕ Create a room",
+      btQuick: "⚡ Quick match",
+      btJoinTitle: "Join with a code",
+      btCodePh: "4-digit code",
+      btJoin: "Join",
+      btBot: "🤖 Practice vs AI",
+      btWaiting: "Waiting for a challenger…",
+      btWaitingSub: "Send this code to your friend — they type it in the Battle tab.",
+      btCopy: "Copy code",
+      btCopied: "Code copied",
+      btCancel: "Cancel room",
+      btBotOffer: "No one joined in 5 seconds — take on the AI instead?",
+      btBotNow: "⚔️ Battle the AI now",
+      btYou: "You",
+      btOpp: "Opponent",
+      btQuestion: "Question {n} / {t}",
+      btPrompt: "Which expression means “{mean}”?",
+      btWaitingOpp: "You finished all 5 — waiting for your opponent…",
+      btWaitingOppBot: "Waiting for the AI's last answers…",
+      btWin: "YOU WIN 🏆",
+      btLose: "You lost this one",
+      btDraw: "It's a draw",
+      btOffline: "Your opponent left the room",
+      btResultLive: "Winner +80 XP · both results are saved to the leaderboard",
+      btResultBot: "Practice win +40 XP · ranked 1:1 battles pay +80 XP",
+      btAgain: "Battle again",
+      btBack: "Back to the battle menu",
+      btNoRoom: "No open room with that code.",
+      btRoomTaken: "Someone else joined that room first.",
+      btCodeBad: "Enter the 4-digit code.",
+      btErr: "Something went wrong — try again.",
+      btLoading: "Loading…",
+      btLbTitle: "Top 10 hunters",
+      btLbSub: "Live from the cloud, ranked by XP",
+      btLbEmpty: "The board is empty — be the first name on it.",
+      btLbRefresh: "Refresh",
+      btLbWins: "{n}W",
+      btYouTag: "you",
+      sheetTitle: "Save your rank",
+      sheetSub: "Nickname only — one second, no password. XP, rank and battle wins go on the global leaderboard.",
+      sheetPh: "Nickname (2–16 letters)",
+      sheetStart: "Start in 1 second",
+      sheetEmailToggle: "I want to link an email account",
+      sheetEmailBack: "Back to nickname only",
+      sheetEmailTitle: "Email account",
+      sheetEmailSub: "Link an email so your rank follows you to a new phone.",
+      sheetEmailPh: "you@email.com",
+      sheetPassPh: "Password (6+ characters)",
+      sheetSignup: "Link this email",
+      sheetSigninBtn: "I already have an account — sign in",
+      sheetLater: "Later",
+      sheetFoot: "Guest play needs no account. Only your nickname, XP and battle record are stored.",
+      sheetWorking: "Saving…",
+      sheetOk: "Saved. Welcome, {name}",
+      sheetEmailSent: "Almost done — check your email to confirm the address.",
+      sheetEmailLinked: "Email linked. Your rank is safe.",
+      sheetSigninOk: "Welcome back, {name}",
+      sheetNickShort: "Use at least 2 letters.",
+      sheetEmailBad: "That email doesn't look right.",
+      sheetPassBad: "Password needs 6+ characters.",
+      cloudOff: "The cloud is unreachable right now — offline play still works.",
+      modalCta: "☁️ Put my name on the leaderboard"
     },
     ar: {
       brandSub: "كوري سريع · دراما وكيبوب",
       heroBadge: "٢٨ عبارة · ٤ مراحل + خاص",
       heroTitle: "من رتبة E إلى رتبة S في الكورية",
-      heroSub: "٢٨ عبارة أساسية في أربع مراحل، ومعها باك خاص من ميلو إيز ماي نيتشر. تعلّم، خلّص مهمة اليوم، وتغلّب على بوس الـ٣٠ ثانية.",
+      heroSub: "٢٨ عبارة أساسية في أربع مراحل، ومعها باك خاص من ميلو إيز ماي نيتشر. تعلّم، خلّص مهمة اليوم، اهزم بوس الـ٣٠ ثانية — وبعدها بارز لاعبين من كل مكان، ١٠ ثواني للسؤال.",
       rankE: "رتبة E", rankD: "رتبة D", rankC: "رتبة C", rankB: "رتبة B", rankA: "رتبة A", rankS: "رتبة S",
       xpLabel: "{a} / {b} XP",
       xpMax: "{a} XP · الأعلى",
@@ -1780,7 +2112,74 @@
       subTitle: "تعلّم الكورية في ٣٠ ثانية باليوم",
       subSub: "شورتات جديدة من دراما وأغاني حقيقية — كل يوم على يوتيوب",
       subCta: "اشترك",
-      footNote: "نسخة E→S · v3"
+      footNote: "نسخة E→S · v4",
+      tabBattle: "⚔️ معركة",
+      btTitle: "معركة ١ ضد ١ وترتيب",
+      btSub: "نفس ٥ أسئلة للاعبين، ١٠ ثواني لكل سؤال. الإجابة الأسرع = نقاط سرعة زيادة.",
+      btNickCta: "اختر لقبك وادخل (ثانية وحدة)",
+      btNickCtaSub: "بدون كلمة سر وبدون إيميل. نقاطك ورتبتك وفوزك تنحفظ في لوحة الترتيب العالمية.",
+      btCreate: "➕ افتح غرفة",
+      btQuick: "⚡ مطابقة سريعة",
+      btJoinTitle: "ادخل بكود",
+      btCodePh: "كود من ٤ أرقام",
+      btJoin: "دخول",
+      btBot: "🤖 تدرّب ضد البوت",
+      btWaiting: "ننتظر منافس…",
+      btWaitingSub: "أرسل الكود لصاحبك — يدخله من تبويب المعركة.",
+      btCopy: "انسخ الكود",
+      btCopied: "اننسخ الكود",
+      btCancel: "إلغاء الغرفة",
+      btBotOffer: "ما دخل أحد خلال ٥ ثواني — نلعب ضد البوت؟",
+      btBotNow: "⚔️ العب ضد البوت الحين",
+      btYou: "أنت",
+      btOpp: "الخصم",
+      btQuestion: "السؤال {n} من {t}",
+      btPrompt: "أي عبارة معناها «{mean}»؟",
+      btWaitingOpp: "خلصت الخمسة — ننتظر خصمك…",
+      btWaitingOppBot: "ننتظر آخر إجابات البوت…",
+      btWin: "فزت 🏆",
+      btLose: "خسرت هالجولة",
+      btDraw: "تعادل",
+      btOffline: "خصمك طلع من الغرفة",
+      btResultLive: "الفائز +٨٠ XP · النتيجتين تنحفظ في لوحة الترتيب",
+      btResultBot: "فوز تدريب +٤٠ XP · معارك الترتيب +٨٠ XP",
+      btAgain: "معركة ثانية",
+      btBack: "رجوع لقائمة المعركة",
+      btNoRoom: "ما فيه غرفة مفتوحة بهالكود.",
+      btRoomTaken: "أحد دخل الغرفة قبلك.",
+      btCodeBad: "اكتب الكود المكوّن من ٤ أرقام.",
+      btErr: "صار خطأ — جرّب مرة ثانية.",
+      btLoading: "جاري التحميل…",
+      btLbTitle: "أفضل ١٠ صيادين",
+      btLbSub: "مباشر من السحابة، الترتيب حسب XP",
+      btLbEmpty: "اللوحة فاضية — كن أول اسم عليها.",
+      btLbRefresh: "تحديث",
+      btLbWins: "{n} فوز",
+      btYouTag: "أنت",
+      sheetTitle: "احفظ رتبتك",
+      sheetSub: "لقب بس — ثانية وحدة، بدون كلمة سر. نقاطك ورتبتك وفوزك تنحفظ في لوحة الترتيب العالمية.",
+      sheetPh: "اللقب (٢–١٦ حرف)",
+      sheetStart: "ابدأ في ثانية",
+      sheetEmailToggle: "أبي أربط حساب إيميل",
+      sheetEmailBack: "رجوع للقب بس",
+      sheetEmailTitle: "حساب إيميل",
+      sheetEmailSub: "اربط إيميل عشان رتبتك تنتقل معك لأي جوال جديد.",
+      sheetEmailPh: "you@email.com",
+      sheetPassPh: "كلمة السر (٦ خانات أو أكثر)",
+      sheetSignup: "اربط هذا الإيميل",
+      sheetSigninBtn: "عندي حساب — دخول",
+      sheetLater: "لاحقًا",
+      sheetFoot: "اللعب كضيف ما يحتاج حساب. ينحفظ لقبك ونقاطك وسجل معاركك بس.",
+      sheetWorking: "جاري الحفظ…",
+      sheetOk: "انحفظ. أهلًا {name}",
+      sheetEmailSent: "باقي خطوة — شيّك إيميلك لتأكيد العنوان.",
+      sheetEmailLinked: "انربط الإيميل. رتبتك في أمان.",
+      sheetSigninOk: "أهلًا بعودتك، {name}",
+      sheetNickShort: "استخدم حرفين على الأقل.",
+      sheetEmailBad: "الإيميل شكله مو صحيح.",
+      sheetPassBad: "كلمة السر تحتاج ٦ خانات أو أكثر.",
+      cloudOff: "السحابة ما توصل الحين — اللعب بدون إنترنت يشتغل عادي.",
+      modalCta: "☁️ حط اسمي في لوحة الترتيب"
     }
   };
 
@@ -1951,6 +2350,7 @@
     updateHero();
     showToast("+" + num(n) + " XP");
     if (after > before) showRankUp(after);
+    pushProfileSoon();
   }
 
   function getStreak() {
@@ -1989,6 +2389,17 @@
     $("modalSub").textContent = fill(t("rankUpSub"), { rank: t("rank" + rank.key) });
     $("modalNote").textContent = idx >= 3 ? t("rankUpUnlocked") : t("rankUpLocked");
     $("modalBtn").textContent = t("rankUpBtn");
+    var extra = $("modalExtra");
+    extra.textContent = "";
+    if (!me.ready && cloud && !battle) {
+      extra.hidden = false;
+      var cta = el("button", "modal-btn ghost", t("modalCta"));
+      cta.type = "button";
+      cta.addEventListener("click", function () { closeRankUp(); openNameSheet("rank"); });
+      extra.appendChild(cta);
+    } else {
+      extra.hidden = true;
+    }
     $("rankModal").hidden = false;
   }
   function closeRankUp() {
@@ -2764,6 +3175,7 @@
     $("heroSub").textContent = t("heroSub");
     $("tabStudy").textContent = t("tabStudy");
     $("tabQuiz").textContent = t("tabQuiz");
+    $("tabBattle").textContent = t("tabBattle");
     $("tabVote").textContent = t("tabVote");
     $("ttsNote").textContent = t("ttsNote");
     $("footNote").textContent = t("footNote");
@@ -2773,6 +3185,7 @@
     updateHero();
     updateMission();
     if (activeTab === "quiz") renderQuiz();
+    if (activeTab === "battle") renderBattle();
     if (activeTab === "vote") renderVote();
   }
 
@@ -2786,13 +3199,17 @@
     $("tabQuiz").setAttribute("aria-selected", tab === "quiz" ? "true" : "false");
     $("tabVote").className = "tab-btn" + (tab === "vote" ? " active" : "");
     $("tabVote").setAttribute("aria-selected", tab === "vote" ? "true" : "false");
+    $("tabBattle").className = "tab-btn" + (tab === "battle" ? " active" : "");
+    $("tabBattle").setAttribute("aria-selected", tab === "battle" ? "true" : "false");
 
     $("filterRow").style.display = tab === "study" ? "flex" : "none";
     $("studyPane").style.display = tab === "study" ? "flex" : "none";
     $("quizPane").style.display = tab === "quiz" ? "block" : "none";
+    $("battlePane").style.display = tab === "battle" ? "block" : "none";
     $("votePane").style.display = tab === "vote" ? "block" : "none";
 
     if (tab === "quiz") renderQuiz();
+    if (tab === "battle") { renderBattle(); refreshLeaderboard(); maybePromptName("battle"); }
     if (tab === "vote") renderVote();
   }
 
@@ -2801,6 +3218,7 @@
   $("tabStudy").addEventListener("click", function () { setTab("study"); });
   $("tabQuiz").addEventListener("click", function () { setTab("quiz"); });
   $("tabVote").addEventListener("click", function () { setTab("vote"); });
+  $("tabBattle").addEventListener("click", function () { setTab("battle"); });
 
   $("missionClaim").addEventListener("click", function () {
     var m = getMission();
@@ -2809,12 +3227,938 @@
     saveMission(m);
     addXp(50);
     updateMission();
+    maybePromptName("mission");
   });
 
   $("rankModal").addEventListener("click", function (ev) {
     if (ev.target === $("rankModal")) closeRankUp();
   });
   $("modalBtn").addEventListener("click", closeRankUp);
+
+  /* ==================================================================
+   *  v4 · cloud profile · TOP-10 leaderboard · live 1:1 battle
+   *  Same Supabase project, anonymous sign-in, realtime room channel.
+   * ================================================================== */
+  var CLOUD_URL = "https://brgokwgbdihaupulzasn.supabase.co";
+  var CLOUD_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJyZ29rd2diZGloYXVwdWx6YXNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNDM5NDYsImV4cCI6MjExMjcxOTk0Nn0.QqEX-35LVNkK3kT5_U6ILzUPdaRici5hQlUCTnxe-7g";
+  var cloud = null;
+  try {
+    if (window.supabase && window.supabase.createClient) {
+      cloud = window.supabase.createClient(CLOUD_URL, CLOUD_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+      });
+    }
+  } catch (e) { cloud = null; }
+
+  var me = { id: "", nickname: "", guest: false, ready: false };
+  var battle = null;
+  var lbRows = null;
+  var nameMode = "nickname";
+  var pushTimer = null;
+  var roomChannel = null;
+  var BATTLE_Q = 5, BATTLE_SEC = 10;
+
+  function localWins() { var v = parseInt(storeGet("kb_wins", "0"), 10); return isNaN(v) ? 0 : v; }
+  function localLosses() { var v = parseInt(storeGet("kb_losses", "0"), 10); return isNaN(v) ? 0 : v; }
+  function rankKeyFor(xp) { return RANKS[rankIndexFor(xp)].key; }
+  function nowIso() { return new Date().toISOString(); }
+  function cleanNick(s) {
+    return String(s || "").replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 16);
+  }
+  function errText(e) {
+    var m = e && (e.message || e.error_description || e.msg);
+    return m ? String(m).slice(0, 120) : t("btErr");
+  }
+
+  function updateChip() {
+    var chip = $("profileChip");
+    if (!chip) return;
+    if (me.ready && me.nickname) {
+      chip.hidden = false;
+      chip.textContent = (me.guest ? "🎭 " : "☁️ ") + me.nickname;
+    } else {
+      chip.hidden = true;
+    }
+  }
+
+  /* ---------- name / account sheet ---------- */
+
+  function openNameSheet(reason) {
+    if (!cloud) { showToast(t("cloudOff")); return; }
+    nameMode = "nickname";
+    $("nameInput").value = me.nickname || storeGet("kb_nick", "");
+    $("emailFields").hidden = true;
+    $("emailInput").value = "";
+    $("passInput").value = "";
+    $("nameTitle").textContent = t("sheetTitle");
+    $("nameSub").textContent = t("sheetSub");
+    $("nameSave").textContent = t("sheetStart");
+    $("emailToggle").textContent = t("sheetEmailToggle");
+    $("emailToggle").hidden = false;
+    $("nameSignin").hidden = true;
+    $("nameClose").textContent = t("sheetLater");
+    $("nameFoot").textContent = t("sheetFoot");
+    $("nameInput").placeholder = t("sheetPh");
+    $("emailInput").placeholder = t("sheetEmailPh");
+    $("passInput").placeholder = t("sheetPassPh");
+    $("nameMsg").textContent = "";
+    $("nameSave").disabled = false;
+    $("nameModal").hidden = false;
+    sessionSet("kb_nick_asked", "1");
+    void reason;
+    setTimeout(function () { try { $("nameInput").focus(); } catch (e) {} }, 80);
+  }
+  function closeNameSheet() { $("nameModal").hidden = true; }
+
+  function setEmailMode(on) {
+    nameMode = on ? "email" : "nickname";
+    $("emailFields").hidden = !on;
+    $("nameSignin").hidden = !on;
+    $("nameTitle").textContent = on ? t("sheetEmailTitle") : t("sheetTitle");
+    $("nameSub").textContent = on ? t("sheetEmailSub") : t("sheetSub");
+    $("nameSave").textContent = on ? t("sheetSignup") : t("sheetStart");
+    $("emailToggle").textContent = on ? t("sheetEmailBack") : t("sheetEmailToggle");
+    $("nameSignin").textContent = t("sheetSigninBtn");
+    $("nameMsg").textContent = "";
+  }
+
+  function maybePromptName(reason) {
+    if (me.ready || !cloud) return;
+    if (sessionGet("kb_nick_asked", "0") === "1") return;
+    setTimeout(function () { if (!me.ready) openNameSheet(reason); }, 420);
+  }
+
+  async function cloudSession() {
+    var s = await cloud.auth.getSession();
+    if (s && s.data && s.data.session) return s.data.session;
+    var r = await cloud.auth.signInAnonymously();
+    if (r.error) throw r.error;
+    return r.data.session;
+  }
+
+  async function fetchProfile(uid) {
+    var r = await cloud.from("profiles")
+      .select("id,nickname,xp,rank,wins,losses,streak")
+      .eq("id", uid)
+      .maybeSingle();
+    if (r.error) throw r.error;
+    return r.data;
+  }
+
+  async function pushProfile() {
+    if (!me.ready || !cloud || !me.id) return;
+    var xp = getXp();
+    try {
+      await cloud.from("profiles").update({
+        xp: xp,
+        rank: rankKeyFor(xp),
+        wins: localWins(),
+        losses: localLosses(),
+        streak: Math.max(1, getStreak()),
+        updated_at: nowIso()
+      }).eq("id", me.id);
+    } catch (e) {}
+  }
+  function pushProfileSoon() {
+    if (!me.ready || !cloud) return;
+    if (pushTimer) clearTimeout(pushTimer);
+    pushTimer = setTimeout(function () { pushTimer = null; pushProfile(); }, 1200);
+  }
+
+  async function writeProfile(nick, uid) {
+    var xp = getXp(), win = localWins(), los = localLosses();
+    var existing = await fetchProfile(uid);
+    if (existing) {
+      xp = Math.max(xp, existing.xp || 0);
+      win = Math.max(win, existing.wins || 0);
+      los = Math.max(los, existing.losses || 0);
+    }
+    var row = {
+      id: uid, nickname: nick, xp: xp, rank: rankKeyFor(xp),
+      wins: win, losses: los, streak: Math.max(1, getStreak()), updated_at: nowIso()
+    };
+    var r = await cloud.from("profiles").upsert(row, { onConflict: "id" });
+    if (r.error) throw r.error;
+    setXp(xp);
+    storeSet("kb_wins", String(win));
+    storeSet("kb_losses", String(los));
+    storeSet("kb_nick", nick);
+    me.id = uid;
+    me.nickname = nick;
+    me.ready = true;
+    updateHero();
+    updateMission();
+    updateChip();
+  }
+
+  async function adoptProfile(uid, session) {
+    var row = await fetchProfile(uid);
+    me.id = uid;
+    me.guest = !!(session && session.user && session.user.is_anonymous);
+    if (row) {
+      me.nickname = row.nickname;
+      me.ready = true;
+      setXp(Math.max(getXp(), row.xp || 0));
+      storeSet("kb_wins", String(Math.max(localWins(), row.wins || 0)));
+      storeSet("kb_losses", String(Math.max(localLosses(), row.losses || 0)));
+      storeSet("kb_nick", row.nickname);
+      updateHero();
+      updateMission();
+      updateChip();
+      await pushProfile();
+    } else {
+      me.ready = false;
+      me.nickname = storeGet("kb_nick", "");
+      updateChip();
+    }
+  }
+
+  async function submitName() {
+    var msg = $("nameMsg");
+    var nick = cleanNick($("nameInput").value);
+    if (nick.length < 2) { msg.textContent = t("sheetNickShort"); return; }
+    var email = ($("emailInput").value || "").trim();
+    var pass = $("passInput").value || "";
+    if (nameMode === "email") {
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = t("sheetEmailBad"); return; }
+      if (pass.length < 6) { msg.textContent = t("sheetPassBad"); return; }
+    }
+    $("nameSave").disabled = true;
+    msg.textContent = t("sheetWorking");
+    try {
+      var session = await cloudSession();
+      var uid = session.user.id;
+      if (nameMode === "email") {
+        var up = await cloud.auth.updateUser({ email: email, password: pass });
+        if (up.error) throw up.error;
+        await writeProfile(nick, uid);
+        var confirmed = up.data && up.data.user && up.data.user.email_confirmed_at;
+        closeNameSheet();
+        showToast(confirmed ? t("sheetEmailLinked") : t("sheetEmailSent"));
+      } else {
+        await writeProfile(nick, uid);
+        closeNameSheet();
+        showToast(fill(t("sheetOk"), { name: nick }));
+      }
+      renderBattle();
+      refreshLeaderboard();
+    } catch (e) {
+      msg.textContent = errText(e);
+      $("nameSave").disabled = false;
+    }
+  }
+
+  async function signInEmail() {
+    var msg = $("nameMsg");
+    var email = ($("emailInput").value || "").trim();
+    var pass = $("passInput").value || "";
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = t("sheetEmailBad"); return; }
+    if (!pass) { msg.textContent = t("sheetPassBad"); return; }
+    $("nameSave").disabled = true;
+    msg.textContent = t("sheetWorking");
+    try {
+      var r = await cloud.auth.signInWithPassword({ email: email, password: pass });
+      if (r.error) throw r.error;
+      await adoptProfile(r.data.user.id, r.data.session);
+      var nick = cleanNick($("nameInput").value);
+      if (!me.ready && nick.length >= 2) {
+        await writeProfile(nick, r.data.user.id);
+      }
+      closeNameSheet();
+      if (me.ready) showToast(fill(t("sheetSigninOk"), { name: me.nickname }));
+      renderBattle();
+      refreshLeaderboard();
+    } catch (e) {
+      msg.textContent = errText(e);
+    }
+    $("nameSave").disabled = false;
+  }
+
+  async function initCloud() {
+    if (!cloud) { lbRows = []; return; }
+    try {
+      var s = await cloud.auth.getSession();
+      if (s && s.data && s.data.session) {
+        await adoptProfile(s.data.session.user.id, s.data.session);
+      } else {
+        me.nickname = storeGet("kb_nick", "");
+        me.ready = false;
+        updateChip();
+      }
+    } catch (e) {}
+    refreshLeaderboard();
+  }
+
+  /* ---------- leaderboard ---------- */
+
+  async function refreshLeaderboard() {
+    if (!cloud) { lbRows = []; return; }
+    try {
+      var r = await cloud.from("profiles")
+        .select("id,nickname,xp,rank,wins")
+        .order("xp", { ascending: false })
+        .limit(10);
+      lbRows = r.error ? [] : (r.data || []);
+    } catch (e) { lbRows = []; }
+    if (activeTab === "battle") renderBattle();
+  }
+
+  /* ---------- battle core ---------- */
+
+  function newBattleSet() {
+    var all = [];
+    for (var i = 0; i < WORDS.length; i++) all.push(i);
+    return shuffleArr(all).slice(0, BATTLE_Q);
+  }
+
+  /* Both players derive the option order from the same word index and
+     question number, so the two screens show identical questions. */
+  function battleQuestion(wIndex, qIndex) {
+    var n = WORDS.length;
+    var w = WORDS[wIndex];
+    var d1 = (wIndex + 7) % n;
+    var d2 = (wIndex + 17) % n;
+    while (d1 === wIndex) d1 = (d1 + 1) % n;
+    while (d2 === wIndex || d2 === d1) d2 = (d2 + 1) % n;
+    var base = [wIndex, d1, d2];
+    var rot = qIndex % 3;
+    var order = [];
+    for (var i = 0; i < 3; i++) order.push(base[(i + rot) % 3]);
+    return {
+      w: w,
+      opts: order.map(function (wi) {
+        return { wi: wi, ko: WORDS[wi].ko, rom: WORDS[wi].rom, ok: wi === wIndex };
+      })
+    };
+  }
+
+  function battlePrompt(w) {
+    return fill(t("btPrompt"), { mean: w[lang] });
+  }
+
+  function stopBattleTimers() {
+    if (!battle) return;
+    if (battle.timer) { clearInterval(battle.timer); battle.timer = null; }
+    if (battle.botTimer) { clearInterval(battle.botTimer); battle.botTimer = null; }
+    if (battle.botOfferTimer) { clearTimeout(battle.botOfferTimer); battle.botOfferTimer = null; }
+    if (battle.pollTimer) { clearInterval(battle.pollTimer); battle.pollTimer = null; }
+    if (battle.safetyTimer) { clearInterval(battle.safetyTimer); battle.safetyTimer = null; }
+  }
+
+  function unwatchRoom() {
+    if (roomChannel && cloud) { try { cloud.removeChannel(roomChannel); } catch (e) {} }
+    roomChannel = null;
+  }
+
+  function watchRoom(roomId) {
+    unwatchRoom();
+    if (!cloud) return;
+    try {
+      roomChannel = cloud.channel("kb-room-" + roomId)
+        .on("postgres_changes", {
+          event: "*", schema: "public", table: "battle_rooms", filter: "id=eq." + roomId
+        }, function (payload) { onRoomRow(payload.new); })
+        .subscribe();
+    } catch (e) { roomChannel = null; }
+  }
+
+  function syncScoresFromRoom(room) {
+    if (!battle || !room) return;
+    battle.room = room;
+    if (battle.role === "host") {
+      battle.oppScore = room.guest_score || 0;
+      battle.oppProg = room.guest_progress || 0;
+      battle.oppName = room.guest_name || "";
+    } else if (battle.role === "guest") {
+      battle.oppScore = room.host_score || 0;
+      battle.oppProg = room.host_progress || 0;
+      battle.oppName = room.host_name || "";
+    }
+  }
+
+  function onRoomRow(room) {
+    if (!battle || !room || battle.mode !== "online") return;
+    if (!battle.room || room.id !== battle.room.id) return;
+    syncScoresFromRoom(room);
+    if (room.status === "cancelled") {
+      battle.room = room;
+      battle.over = true;
+      battle.outcome = "left";
+      stopBattleTimers();
+      unwatchRoom();
+      renderBattle();
+      return;
+    }
+    if (battle.role === "host" && room.status === "live" && !battle.startedAt) {
+      startBattleClock();
+    }
+    if (room.status === "finished") {
+      if (!battle.resultApplied) applyBattleResult();
+      else renderBattle();
+      return;
+    }
+    if (battle.myProg >= BATTLE_Q && battle.oppProg >= BATTLE_Q && room.status === "live" && !battle.over) {
+      claimFinish();
+      return;
+    }
+    if (activeTab === "battle") renderBattle();
+  }
+
+  async function createRoom() {
+    if (!me.ready) { openNameSheet("battle"); return; }
+    if (!cloud) { showToast(t("cloudOff")); return; }
+    try {
+      var row = null, tries = 0;
+      while (tries < 5 && !row) {
+        var code = String(Math.floor(1000 + Math.random() * 9000));
+        var ins = await cloud.from("battle_rooms").insert({
+          room_code: code,
+          host_id: me.id,
+          host_name: me.nickname,
+          question_ids: newBattleSet(),
+          status: "waiting"
+        }).select().maybeSingle();
+        if (!ins.error && ins.data) row = ins.data;
+        tries++;
+      }
+      if (!row) { showToast(t("btErr")); return; }
+      beginRoom(row, "host");
+      renderBattle();
+      armGuestWatch();
+    } catch (e) { showToast(t("btErr")); }
+  }
+
+  function beginRoom(room, role) {
+    stopBattleTimers();
+    unwatchRoom();
+    battle = {
+      mode: "online", role: role, room: room, qs: room.question_ids || newBattleSet(),
+      idx: 0, myScore: 0, oppScore: 0, myProg: role === "guest" ? 0 : 0, oppProg: 0,
+      answered: false, over: false, resultApplied: false, claiming: false,
+      question: null, endsAt: 0, timer: null, pick: null, correct: null, gain: 0,
+      startedAt: 0, outcome: "", xpGain: 0, oppName: role === "host" ? "" : room.host_name,
+      botOffer: false, botOfferTimer: null, pollTimer: null
+    };
+    syncScoresFromRoom(room);
+    watchRoom(room.id);
+  }
+
+  function armGuestWatch() {
+    if (!battle || battle.mode !== "online") return;
+    /* a guest can also arrive without the socket delivering in time */
+    battle.pollTimer = setInterval(function () {
+      if (!battle || battle.over || battle.startedAt) {
+        if (battle && battle.pollTimer) { clearInterval(battle.pollTimer); battle.pollTimer = null; }
+        return;
+      }
+      cloud.from("battle_rooms").select("*").eq("id", battle.room.id).maybeSingle().then(function (r) {
+        if (r.data) onRoomRow(r.data);
+      }).catch(function () {});
+    }, 4000);
+    battle.botOfferTimer = setTimeout(function () {
+      if (!battle || battle.over) return;
+      battle.botOffer = true;
+      if (activeTab === "battle") renderBattle();
+    }, 5000);
+  }
+
+  async function joinRoom(code) {
+    if (!me.ready) { openNameSheet("battle"); return; }
+    code = String(code || "").trim();
+    if (!/^\d{4}$/.test(code)) { showToast(t("btCodeBad")); return; }
+    try {
+      var r = await cloud.from("battle_rooms").select("*")
+        .eq("room_code", code).eq("status", "waiting")
+        .order("created_at", { ascending: false }).limit(1).maybeSingle();
+      if (!r.data) { showToast(t("btNoRoom")); return; }
+      var room = r.data;
+      if (room.host_id === me.id) {
+        beginRoom(room, "host");
+        renderBattle();
+        armGuestWatch();
+        return;
+      }
+      var u = await cloud.from("battle_rooms").update({
+        guest_id: me.id, guest_name: me.nickname, status: "live"
+      }).eq("id", room.id).is("guest_id", null).select().maybeSingle();
+      if (u.error || !u.data) { showToast(t("btRoomTaken")); return; }
+      beginRoom(u.data, "guest");
+      renderBattle();
+      startBattleClock();
+    } catch (e) { showToast(t("btErr")); }
+  }
+
+  async function quickMatch() {
+    if (!me.ready) { openNameSheet("battle"); return; }
+    try {
+      var since = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+      var r = await cloud.from("battle_rooms").select("*")
+        .eq("status", "waiting").gt("created_at", since)
+        .neq("host_id", me.id).order("created_at", { ascending: true }).limit(1);
+      if (r.data && r.data.length) { await joinRoom(r.data[0].room_code); return; }
+      await createRoom();
+    } catch (e) { showToast(t("btErr")); }
+  }
+
+  async function cancelRoom() {
+    if (!battle || battle.mode !== "online" || !battle.room) { battle = null; renderBattle(); return; }
+    stopBattleTimers();
+    unwatchRoom();
+    try {
+      await cloud.from("battle_rooms").update({ status: "cancelled" })
+        .eq("id", battle.room.id).eq("status", "waiting");
+    } catch (e) {}
+    battle = null;
+    renderBattle();
+  }
+
+  function startBattleClock() {
+    if (!battle || battle.startedAt) return;
+    battle.startedAt = Date.now();
+    if (battle.pollTimer) { clearInterval(battle.pollTimer); battle.pollTimer = null; }
+    if (battle.botOfferTimer) { clearTimeout(battle.botOfferTimer); battle.botOfferTimer = null; }
+    /* realtime is the main channel; a slow poll fills in a missed event */
+    if (battle.mode === "online" && !battle.safetyTimer) {
+      battle.safetyTimer = setInterval(function () {
+        if (!battle || battle.over || battle.mode !== "online" || !battle.room) {
+          if (battle && battle.safetyTimer) { clearInterval(battle.safetyTimer); battle.safetyTimer = null; }
+          return;
+        }
+        cloud.from("battle_rooms").select("*").eq("id", battle.room.id).maybeSingle().then(function (r) {
+          if (r.data) onRoomRow(r.data);
+        }).catch(function () {});
+      }, 5000);
+    }
+    nextBattleQuestion();
+  }
+
+  function nextBattleQuestion() {
+    if (!battle || battle.over) return;
+    if (battle.idx >= BATTLE_Q) { renderBattle(); maybeFinish(); return; }
+    battle.question = battleQuestion(battle.qs[battle.idx], battle.idx);
+    battle.answered = false;
+    battle.pick = null;
+    battle.correct = null;
+    battle.gain = 0;
+    battle.endsAt = Date.now() + BATTLE_SEC * 1000;
+    if (battle.timer) clearInterval(battle.timer);
+    battle.timer = setInterval(battleTick, 100);
+    renderBattle();
+  }
+
+  function battleTick() {
+    if (!battle || battle.over) return;
+    var rem = Math.max(0, (battle.endsAt - Date.now()) / 1000);
+    var tEl = $("bTimeNum"), fEl = $("bTimeFill");
+    if (tEl) tEl.textContent = num(rem.toFixed(1)) + "s";
+    if (fEl) {
+      fEl.style.width = (rem / BATTLE_SEC * 100) + "%";
+      fEl.className = "q-time-fill" + (rem <= 3 ? " low" : "");
+    }
+    if (rem <= 0 && !battle.answered) answerBattle(null);
+  }
+
+  async function answerBattle(pick) {
+    if (!battle || battle.over || battle.answered) return;
+    battle.answered = true;
+    if (battle.timer) { clearInterval(battle.timer); battle.timer = null; }
+    var rem = Math.max(0, (battle.endsAt - Date.now()) / 1000);
+    var opt = pick === null ? null : battle.question.opts[pick];
+    var ok = !!(opt && opt.ok);
+    var gain = ok ? 100 + Math.round(50 * (rem / BATTLE_SEC)) : 0;
+    battle.pick = pick;
+    battle.correct = ok;
+    battle.gain = gain;
+    battle.myScore += gain;
+    battle.myProg += 1;
+    if (ok) speakKo(opt.ko);
+    renderBattle();
+    if (battle.mode === "online") await pushBattleProgress();
+    setTimeout(function () {
+      if (!battle || battle.over) return;
+      battle.idx += 1;
+      nextBattleQuestion();
+      maybeFinish();
+    }, 1150);
+  }
+
+  async function pushBattleProgress() {
+    if (!battle || battle.mode !== "online" || !battle.room || !cloud) return;
+    var patch = {};
+    if (battle.role === "host") {
+      patch.host_score = battle.myScore;
+      patch.host_progress = battle.myProg;
+    } else {
+      patch.guest_score = battle.myScore;
+      patch.guest_progress = battle.myProg;
+    }
+    try { await cloud.from("battle_rooms").update(patch).eq("id", battle.room.id); } catch (e) {}
+  }
+
+  async function claimFinish() {
+    if (!battle || battle.mode !== "online" || battle.over || battle.claiming) return;
+    battle.claiming = true;
+    try {
+      var r = await cloud.from("battle_rooms").update({ status: "finished" })
+        .eq("id", battle.room.id).eq("status", "live").select().maybeSingle();
+      if (r.data) syncScoresFromRoom(r.data);
+    } catch (e) {}
+    battle.claiming = false;
+    applyBattleResult();
+  }
+
+  function maybeFinish() {
+    if (!battle || battle.over || battle.resultApplied) return;
+    if (battle.myProg >= BATTLE_Q && battle.oppProg >= BATTLE_Q) {
+      if (battle.mode === "online") claimFinish();
+      else applyBattleResult();
+    }
+  }
+
+  function applyBattleResult() {
+    if (!battle || battle.resultApplied) return;
+    battle.resultApplied = true;
+    battle.over = true;
+    stopBattleTimers();
+    unwatchRoom();
+    var mine = battle.myScore, theirs = battle.oppScore;
+    var outcome = mine > theirs ? "win" : mine < theirs ? "lose" : "draw";
+    battle.outcome = outcome;
+    var key = "kb_battle_" + (battle.mode === "bot" ? "bot-" + battle.seed : battle.room.id);
+    var already = storeGet(key, "0") === "1";
+    var gain = 0;
+    if (!already) {
+      storeSet(key, "1");
+      if (outcome === "win") gain = battle.mode === "bot" ? 40 : 80;
+      else if (outcome === "draw") gain = battle.mode === "bot" ? 20 : 40;
+      if (battle.mode === "online") {
+        if (outcome === "win") storeSet("kb_wins", String(localWins() + 1));
+        if (outcome === "lose") storeSet("kb_losses", String(localLosses() + 1));
+      }
+      if (gain) addXp(gain);
+      else updateHero();
+      pushProfile();
+    }
+    battle.xpGain = gain;
+    renderBattle();
+    if (me.ready) refreshLeaderboard();
+  }
+
+  function startBotBattle() {
+    stopBattleTimers();
+    unwatchRoom();
+    var qs = newBattleSet();
+    var seed = String(Date.now());
+    battle = {
+      mode: "bot", role: "solo", room: null, qs: qs, idx: 0, seed: seed,
+      myScore: 0, oppScore: 0, myProg: 0, oppProg: 0,
+      answered: false, over: false, resultApplied: false, question: null,
+      endsAt: 0, timer: null, botTimer: null, pick: null, correct: null, gain: 0,
+      outcome: "", xpGain: 0, oppName: "K-Bot", plan: [], botStart: Date.now()
+    };
+    var at = 0;
+    for (var i = 0; i < BATTLE_Q; i++) {
+      var wait = 1.4 + Math.random() * 5.4;
+      at += wait;
+      var ok = Math.random() < 0.66;
+      var speed = Math.max(0, Math.min(1, 1 - wait / BATTLE_SEC));
+      battle.plan.push({ at: at, ok: ok, pts: ok ? 100 + Math.round(50 * speed) : 0 });
+    }
+    battle.botTimer = setInterval(botTick, 200);
+    nextBattleQuestion();
+  }
+
+  function botTick() {
+    if (!battle || battle.mode !== "bot" || battle.over) return;
+    var secs = (Date.now() - battle.botStart) / 1000;
+    var moved = false;
+    while (battle.plan.length && battle.plan[0].at <= secs) {
+      var p = battle.plan.shift();
+      battle.oppProg += 1;
+      if (p.ok) battle.oppScore += p.pts;
+      moved = true;
+    }
+    if (moved) {
+      if (activeTab === "battle") renderBattle();
+      maybeFinish();
+    }
+  }
+
+  function leaveBattle() {
+    stopBattleTimers();
+    unwatchRoom();
+    battle = null;
+    renderBattle();
+  }
+
+  /* ---------- battle rendering ---------- */
+
+  function vsRow(myName, oppName, myScore, oppScore, myProg, oppProg) {
+    var row = el("div", "vs-row");
+    var mineBox = el("div", "fighter me");
+    var n1 = el("div", "fighter-name", myName + " · " + t("btYou"));
+    mineBox.appendChild(n1);
+    mineBox.appendChild(el("div", "fighter-score", num(myScore)));
+    var g1 = el("div", "gauge");
+    var gi1 = document.createElement("i");
+    gi1.style.width = Math.round(Math.min(1, myProg / BATTLE_Q) * 100) + "%";
+    g1.appendChild(gi1);
+    mineBox.appendChild(g1);
+
+    var oppBox = el("div", "fighter opp");
+    oppBox.appendChild(el("div", "fighter-name", oppName || t("btOpp")));
+    oppBox.appendChild(el("div", "fighter-score", num(oppScore)));
+    var g2 = el("div", "gauge");
+    var gi2 = document.createElement("i");
+    gi2.style.width = Math.round(Math.min(1, oppProg / BATTLE_Q) * 100) + "%";
+    g2.appendChild(gi2);
+    oppBox.appendChild(g2);
+
+    row.appendChild(mineBox);
+    row.appendChild(el("div", "vs-mark", "VS"));
+    row.appendChild(oppBox);
+    return row;
+  }
+
+  function renderBattle() {
+    var pane = $("battlePane");
+    if (!pane) return;
+    pane.textContent = "";
+    pane.appendChild(renderBattleHead());
+    if (battle && battle.over) pane.appendChild(renderBattleResult());
+    else if (battle) pane.appendChild(renderBattleArena());
+    else pane.appendChild(renderBattleMenu());
+    pane.appendChild(renderLeaderboard());
+    updateChip();
+  }
+
+  function renderBattleHead() {
+    var box = el("div", "battle-card");
+    box.appendChild(el("div", "battle-title", t("btTitle")));
+    box.appendChild(el("div", "battle-sub", t("btSub")));
+    if (me.ready) {
+      var who = el("div", "battle-who");
+      var chip = el("span", "profile-chip on-light", (me.guest ? "🎭 " : "☁️ ") + me.nickname);
+      who.appendChild(chip);
+      var xp = el("span", "battle-who-xp", num(getXp()) + " XP · " + t("rank" + rankKeyFor(getXp())));
+      who.appendChild(xp);
+      box.appendChild(who);
+    } else {
+      var cta = el("button", "battle-btn wide", t("btNickCta"));
+      cta.type = "button";
+      cta.addEventListener("click", function () { openNameSheet("battle"); });
+      box.appendChild(cta);
+      box.appendChild(el("div", "battle-note", t("btNickCtaSub")));
+    }
+    return box;
+  }
+
+  function renderBattleMenu() {
+    var box = el("div", "battle-card");
+    var grid = el("div", "battle-actions");
+
+    var createBtn = el("button", "battle-btn", t("btCreate"));
+    createBtn.type = "button";
+    createBtn.addEventListener("click", function () { createRoom(); });
+
+    var quickBtn = el("button", "battle-btn ghost", t("btQuick"));
+    quickBtn.type = "button";
+    quickBtn.addEventListener("click", function () { quickMatch(); });
+
+    grid.appendChild(createBtn);
+    grid.appendChild(quickBtn);
+    box.appendChild(grid);
+
+    box.appendChild(el("div", "battle-label", t("btJoinTitle")));
+    var joinRow = el("div", "battle-join");
+    var input = document.createElement("input");
+    input.type = "text";
+    input.id = "bCodeInput";
+    input.className = "code-input";
+    input.maxLength = 4;
+    input.inputMode = "numeric";
+    input.autocomplete = "off";
+    input.setAttribute("dir", "ltr");
+    input.placeholder = t("btCodePh");
+    input.setAttribute("aria-label", t("btJoinTitle"));
+    var joinBtn = el("button", "battle-btn", t("btJoin"));
+    joinBtn.type = "button";
+    joinBtn.addEventListener("click", function () { joinRoom(input.value); });
+    input.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") { ev.preventDefault(); joinRoom(input.value); }
+    });
+    joinRow.appendChild(input);
+    joinRow.appendChild(joinBtn);
+    box.appendChild(joinRow);
+
+    var botBtn = el("button", "battle-btn wide ghost", t("btBot"));
+    botBtn.type = "button";
+    botBtn.addEventListener("click", function () { startBotBattle(); });
+    box.appendChild(botBtn);
+    return box;
+  }
+
+  function renderBattleArena() {
+    var box = el("div", "battle-card");
+    var room = battle.room;
+
+    if (battle.mode === "online" && room && (room.status === "waiting" || !battle.startedAt)) {
+      box.appendChild(el("div", "battle-title", t("btWaiting")));
+      box.appendChild(el("div", "battle-sub", t("btWaitingSub")));
+      box.appendChild(el("div", "room-code", room.room_code));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        var copyBtn = el("button", "battle-btn ghost", "📋 " + t("btCopy"));
+        copyBtn.type = "button";
+        copyBtn.addEventListener("click", function () {
+          navigator.clipboard.writeText(room.room_code).then(function () {
+            showToast(t("btCopied"));
+          }).catch(function () {});
+        });
+        box.appendChild(copyBtn);
+      }
+      if (battle.botOffer) {
+        box.appendChild(el("div", "battle-note", t("btBotOffer")));
+        var botNow = el("button", "battle-btn wide", t("btBotNow"));
+        botNow.type = "button";
+        botNow.addEventListener("click", function () {
+          var code = room.room_code;
+          cancelRoom();
+          startBotBattle();
+          void code;
+        });
+        box.appendChild(botNow);
+      }
+      var cancel = el("button", "battle-btn wide ghost", t("btCancel"));
+      cancel.type = "button";
+      cancel.addEventListener("click", function () { cancelRoom(); });
+      box.appendChild(cancel);
+      return box;
+    }
+
+    box.appendChild(vsRow(me.nickname || t("btYou"), battle.oppName, battle.myScore, battle.oppScore, battle.myProg, battle.oppProg));
+
+    if (!battle.question || battle.myProg >= BATTLE_Q) {
+      box.appendChild(el("div", "battle-note big", battle.mode === "online" ? t("btWaitingOpp") : t("btWaitingOppBot")));
+      return box;
+    }
+
+    var q = battle.question;
+    box.appendChild(el("div", "q-num", fill(t("btQuestion"), { n: num(battle.idx + 1), t: num(BATTLE_Q) })));
+
+    var timerRow = el("div", "q-timer");
+    var tNum = el("span", "q-time-num", num(((battle.endsAt - Date.now()) / 1000).toFixed(1)) + "s");
+    tNum.id = "bTimeNum";
+    tNum.setAttribute("dir", "ltr");
+    var track = el("div", "q-time-track");
+    var fillEl = el("div", "q-time-fill");
+    fillEl.id = "bTimeFill";
+    fillEl.style.width = Math.max(0, Math.min(100, (battle.endsAt - Date.now()) / (BATTLE_SEC * 10))) + "%";
+    track.appendChild(fillEl);
+    timerRow.appendChild(tNum);
+    timerRow.appendChild(track);
+    box.appendChild(timerRow);
+
+    box.appendChild(el("div", "q-prompt", battlePrompt(q.w)));
+
+    var opts = el("div", "q-opts");
+    q.opts.forEach(function (o, i) {
+      var btn = el("button", "opt-btn");
+      btn.type = "button";
+      var koSpan = el("span", "opt-ko", o.ko);
+      koSpan.setAttribute("dir", "ltr");
+      koSpan.setAttribute("lang", "ko");
+      var romSpan = el("span", "opt-rom", o.rom);
+      romSpan.setAttribute("dir", "ltr");
+      btn.appendChild(koSpan);
+      btn.appendChild(romSpan);
+      if (battle.answered) {
+        btn.disabled = true;
+        if (o.ok) btn.classList.add("correct");
+        if (battle.pick === i && !o.ok) btn.classList.add("wrong");
+      } else {
+        btn.addEventListener("click", function () { answerBattle(i); });
+      }
+      opts.appendChild(btn);
+    });
+    box.appendChild(opts);
+
+    if (battle.answered) {
+      var fb = el("div", "q-feedback " + (battle.correct ? "ok" : "bad"));
+      fb.appendChild(document.createTextNode(battle.correct ? "✓ " : "✕ "));
+      fb.appendChild(bdoSpan("+" + num(battle.gain) + " pts"));
+      box.appendChild(fb);
+    }
+    return box;
+  }
+
+  function renderBattleResult() {
+    var box = el("div", "battle-card");
+    var outcome = battle.outcome || "draw";
+    var titleText = outcome === "win" ? t("btWin") : outcome === "lose" ? t("btLose") : outcome === "left" ? t("btOffline") : t("btDraw");
+    var title = el("div", "battle-result-title" + (outcome === "win" ? " win" : outcome === "lose" ? " lose" : ""), titleText);
+    box.appendChild(title);
+    if (outcome !== "left") {
+      box.appendChild(vsRow(me.nickname || t("btYou"), battle.oppName, battle.myScore, battle.oppScore, BATTLE_Q, BATTLE_Q));
+      if (battle.xpGain) box.appendChild(el("div", "battle-xp", "+" + num(battle.xpGain) + " XP"));
+      box.appendChild(el("div", "battle-note", battle.mode === "bot" ? t("btResultBot") : t("btResultLive")));
+    }
+    var again = el("button", "battle-btn wide", t("btAgain"));
+    again.type = "button";
+    again.addEventListener("click", function () {
+      if (battle && battle.mode === "bot") startBotBattle();
+      else { leaveBattle(); openNameSheet("battle"); }
+    });
+    box.appendChild(again);
+    var back = el("button", "battle-btn wide ghost", t("btBack"));
+    back.type = "button";
+    back.addEventListener("click", leaveBattle);
+    box.appendChild(back);
+    return box;
+  }
+
+  function renderLeaderboard() {
+    var box = el("div", "battle-card");
+    var head = el("div", "lb-head");
+    head.appendChild(el("div", "battle-title", "🏆 " + t("btLbTitle")));
+    var rf = el("button", "lb-refresh", t("btLbRefresh"));
+    rf.type = "button";
+    rf.addEventListener("click", function () {
+      rf.disabled = true;
+      rf.textContent = t("btLoading");
+      refreshLeaderboard();
+    });
+    head.appendChild(rf);
+    box.appendChild(head);
+    box.appendChild(el("div", "battle-sub", t("btLbSub")));
+
+    if (lbRows === null) {
+      box.appendChild(el("div", "lb-empty", t("btLoading")));
+      return box;
+    }
+    if (!lbRows.length) {
+      box.appendChild(el("div", "lb-empty", t("btLbEmpty")));
+      return box;
+    }
+
+    var list = el("div", "lb-list");
+    lbRows.forEach(function (row, i) {
+      var r = el("div", "lb-row" + (me.ready && row.id === me.id ? " me" : ""));
+      r.appendChild(el("div", "lb-pos", num(i + 1)));
+      var rankKey = (row.rank || rankKeyFor(row.xp || 0) || "E").toUpperCase();
+      var badge = el("div", "mini-rank rank-" + rankKey.toLowerCase(), rankKey);
+      r.appendChild(badge);
+      var nameWrap = el("div", "lb-name-wrap");
+      var name = el("div", "lb-name", row.nickname || "—");
+      nameWrap.appendChild(name);
+      if (me.ready && row.id === me.id) nameWrap.appendChild(el("span", "lb-you", t("btYouTag")));
+      r.appendChild(nameWrap);
+      r.appendChild(el("div", "lb-wins", fill(t("btLbWins"), { n: num(row.wins || 0) })));
+      r.appendChild(el("div", "lb-xp", num(row.xp || 0) + " XP"));
+      list.appendChild(r);
+    });
+    box.appendChild(list);
+    return box;
+  }
 
   /* ------------------------------------------------------------------
    *  Boot
@@ -2828,12 +4172,29 @@
   activeFilter = savedFilter;
 
   var savedTab = sessionGet("kb_tab", "study");
-  if (["study", "quiz", "vote"].indexOf(savedTab) === -1) savedTab = "study";
+  if (["study", "quiz", "battle", "vote"].indexOf(savedTab) === -1) savedTab = "study";
 
   newRound();
   touchStreak();
   applyLang(savedLang);
   setTab(savedTab);
+  initCloud();
+
+  window.addEventListener("pagehide", function () { pushProfile(); });
+  $("nameSave").addEventListener("click", submitName);
+  $("nameSignin").addEventListener("click", signInEmail);
+  $("nameClose").addEventListener("click", closeNameSheet);
+  $("emailToggle").addEventListener("click", function () { setEmailMode(nameMode !== "email"); });
+  $("nameInput").addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter") { ev.preventDefault(); submitName(); }
+  });
+  $("nameModal").addEventListener("click", function (ev) {
+    if (ev.target === $("nameModal")) closeNameSheet();
+  });
+  $("profileChip").addEventListener("click", function () { openNameSheet("chip"); });
+
+  var savedNick = storeGet("kb_nick", "");
+  if (savedNick) { $("nameInput").value = savedNick; }
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     window.addEventListener("load", function () {
