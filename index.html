@@ -320,7 +320,7 @@
     flex-shrink: 0;
   }
   .m-chk.on { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
-  .m-cnt { margin-inline-start: auto; font-size: 12px; font-weight: 800; color: var(--muted); }
+  .m-cnt { margin-inline-start: auto; font-size: 12px; font-weight: 800; color: var(--muted); display: inline-block; }
   .mission-claim {
     margin-top: 12px;
     width: 100%;
@@ -1135,7 +1135,7 @@
       <div class="stamp" id="missionStamp" aria-hidden="true"></div>
     </div>
     <ul class="mission-list">
-      <li><span class="m-chk" id="mChk1"></span><span id="missionCards"></span><span class="m-cnt iso" id="mCnt" dir="ltr">0/3</span></li>
+      <li><span class="m-chk" id="mChk1"></span><span id="missionCards"></span><bdo class="m-cnt" id="mCnt" dir="ltr">0/3</bdo></li>
       <li><span class="m-chk" id="mChk2"></span><span id="missionQuiz"></span></li>
     </ul>
     <button class="mission-claim" id="missionClaim" type="button" disabled>Claim +50 XP</button>
@@ -1201,7 +1201,7 @@
       exKo: "이 드라마 꿀잼!", exRom: "i deu-ra-ma kkul-jaem!",
       exEn: "This drama is so good!", exAr: "هذي الدراما ممتعة مرة!",
       tipEn: "For dramas, games and variety shows. The opposite is 노잼 (no fun).",
-      tipAr: "للمسلسلات والألعاب وبرامج الترفيه. عكسها 노잮 — «بلا متعة»."
+      tipAr: "للمسلسلات والألعاب وبرامج الترفيه. عكسها 노잼 — «بلا متعة»."
     },
     {
       id: "gapbunssa", stage: 1, ko: "갑분싸", rom: "gap-bun-ssa",
@@ -1722,8 +1722,8 @@
       missionSub: "شوي كل يوم — أسلوب كومون",
       missionCards: "تعلّم ٣ بطاقات اليوم",
       missionQuiz: "خلّص جولة اختبار واحدة",
-      missionClaim: "استلم +٥٠ XP",
-      missionClaimed: "✓ استلمت +٥٠ XP",
+      missionClaim: "استلم ٥٠ XP",
+      missionClaimed: "✓ استلمت ٥٠ XP",
       missionStamp: "تمّ",
       tabStudy: "📖 بطاقات", tabQuiz: "🎯 اختبار", tabVote: "💜 تصويت",
       filterAll: "الكل",
@@ -1761,8 +1761,8 @@
       bossLoseTitle: "خسرت هالجولة",
       bossLoseTimeTitle: "خلص الوقت!",
       bossLoseSub: "البوس نجا — بس كل ضربة سدّدتها حسبت لك XP.",
-      bossHits: "الضربات {n} / ٥",
-      bossEarned: "+{n} XP هالجولة",
+      bossHits: "الضربات {n} من ٥",
+      bossEarned: "كسبت {n} XP هالجولة",
       bossAgain: "جولة ثانية",
       rankUpTitle: "ترقية!",
       rankUpSub: "وصلت {rank}",
@@ -1849,6 +1849,14 @@
     var s = el("span", "iso", text);
     s.setAttribute("dir", "ltr");
     return s;
+  }
+  /* a number + punctuation pair laid out left-to-right even inside Arabic */
+  function bdoSpan(text) {
+    var b = document.createElement("bdo");
+    b.className = "iso";
+    b.setAttribute("dir", "ltr");
+    b.textContent = text;
+    return b;
   }
 
   var HANGUL_RUN = /[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF]+(?:[ ]+[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF]+)*/g;
@@ -2013,7 +2021,7 @@
     var xpText = next
       ? fill(t("xpLabel"), { a: num(xp), b: num(next.min) })
       : fill(t("xpMax"), { a: num(xp) });
-    $("rankXp").innerHTML = '<span class="iso" dir="ltr">' + xpText + "</span>";
+    $("rankXp").innerHTML = '<bdo dir="ltr">' + xpText + "</bdo>";
 
     var pct = next ? Math.max(0, Math.min(1, (xp - cur.min) / (next.min - cur.min))) : 1;
     $("xpFill").style.width = Math.round(pct * 100) + "%";
@@ -2122,8 +2130,8 @@
       var pill = el("button", "filter-pill" + (activeFilter === key ? " active" : "") + (cleared ? " cleared" : ""));
       pill.type = "button";
       pill.appendChild(document.createTextNode((cleared ? "✓ " : "") + label + " "));
-      var cnt = el("span", "filter-count iso", num(done) + "/" + num(list.length));
-      cnt.setAttribute("dir", "ltr");
+      var cnt = bdoSpan(num(done) + "/" + num(list.length));
+      cnt.className = "filter-count";
       pill.appendChild(cnt);
       pill.setAttribute("aria-pressed", activeFilter === key ? "true" : "false");
       pill.addEventListener("click", function () {
@@ -2528,7 +2536,7 @@
     if (bossState.combo >= 2) {
       var combo = el("div", "combo-line");
       combo.appendChild(document.createTextNode(t("bossComboPrefix") + " "));
-      combo.appendChild(isoSpan("×" + num(bossState.combo)));
+      combo.appendChild(bdoSpan("×" + num(bossState.combo)));
       box.appendChild(combo);
     }
 
