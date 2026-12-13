@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>한국어 한입 · كوري سريع</title>
+<meta name="description" content="كلمات كورية حقيقية من الشوارع — بطاقات كلمات، نطق صوتي، واختبار قصير. 한국어 한입">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="한국어 한입">
+<meta property="og:type" content="website">
+<meta property="og:title" content="한국어 한입 · كوري سريع">
+<meta property="og:description" content="كلمات كورية حقيقية مع النطق والاختبار — 한국어 한입">
+<meta property="og:image" content="icon-512.png">
+<meta name="twitter:card" content="summary">
+<style>
+  :root {
+    --bg: #F8F6F2;
+    --surface: #FFFFFF;
+    --surface-2: #F1ECE3;
+    --text: #1E2430;
+    --muted: #697282;
+    --border: #E5DEC9;
+    --primary: #1E3A5F;
+    --primary-text: #FFFFFF;
+    --gold: #D97706;
+    --gold-bg: #FEF3C7;
+    --ok: #15803D;
+    --ok-bg: #DCFCE7;
+    --bad: #B91C1C;
+    --bad-bg: #FEE2E2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111622;
+      --surface: #1A2233;
+      --surface-2: #242E42;
+      --text: #F3F4F6;
+      --muted: #9CA3AF;
+      --border: #2D384E;
+      --primary: #3B82F6;
+      --primary-text: #FFFFFF;
+      --gold: #FBBF24;
+      --gold-bg: #3B2D14;
+      --ok: #4ADE80;
+      --ok-bg: #143322;
+      --bad: #F87171;
+      --bad-bg: #3A1919;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    min-height: 100dvh;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    background: var(--primary);
+    color: var(--primary-text);
+    border-radius: 18px;
+    padding: 18px 18px 16px;
+    margin-bottom: 14px;
+  }
+  .ep-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 8px;
+  }
+  .hero-title {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 22px;
+    line-height: 1.25;
+  }
+  .hero-ar {
+    margin: 6px 0 0;
+    font-size: 15px;
+    opacity: 0.92;
+    direction: rtl;
+    text-align: right;
+  }
+  .progress-row {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    opacity: 0.9;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 12px;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--gold);
+  }
+  .ep-filter {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+  .filter-pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .filter-pill.active {
+    background: var(--gold-bg);
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .word-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    transition: border-color 0.15s;
+  }
+  .word-card.learned {
+    border-color: var(--ok);
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .ep-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .ko-word {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+  }
+  .rom-word {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--gold-bg);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .card-btns {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .icon-btn.done {
+    background: var(--ok-bg);
+    color: var(--ok);
+    border-color: var(--ok);
+  }
+  .ar-meaning {
+    margin-top: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+    direction: rtl;
+    text-align: right;
+  }
+  .ar-sub {
+    margin-top: 3px;
+    font-size: 13.5px;
+    color: var(--muted);
+    direction: rtl;
+    text-align: right;
+  }
+  .ex-box {
+    margin-top: 12px;
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 11px 13px;
+  }
+  .ex-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 4px;
+    direction: rtl;
+    text-align: right;
+  }
+  .ex-ko-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ex-ko {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .ex-rom {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .ex-ar {
+    margin-top: 6px;
+    font-size: 14.5px;
+    direction: rtl;
+    text-align: right;
+  }
+  .quiz-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .q-num {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .q-prompt {
+    font-size: 17px;
+    font-weight: 700;
+    direction: rtl;
+    text-align: right;
+    margin-bottom: 14px;
+    line-height: 1.45;
+  }
+  .q-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 13px 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .opt-btn.correct {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+    color: var(--ok);
+  }
+  .opt-btn.wrong {
+    background: var(--bad-bg);
+    border-color: var(--bad);
+    color: var(--bad);
+  }
+  .q-feedback {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    direction: rtl;
+    text-align: right;
+  }
+  .next-btn {
+    margin-top: 14px;
+    width: 100%;
+    border: none;
+    background: var(--primary);
+    color: var(--primary-text);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tts-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="ep-badge">EP. 01 ~ 03 · REAL KOREAN</div>
+    <h1 class="hero-title">이 말들, 한국인만 씁니다</h1>
+    <p class="hero-ar">كلمات لا يفهمها إلا الكوريون — اضغط للاستماع والتدريب</p>
+    <div class="progress-row">
+      <span id="learnedCount">완료: 0 / 9</span>
+      <span>아랍어권 한국어 쇼츠 복습</span>
+    </div>
+  </section>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="btnStudy" type="button">📖 단어 카드 · بطاقات</button>
+    <button class="tab-btn" id="btnQuiz" type="button">🎯 퀴즈 · اختبار</button>
+  </div>
+
+  <div id="filterRow" class="ep-filter"></div>
+  <div id="studyPane" class="cards"></div>
+  <div id="quizPane" style="display:none;"></div>
+  <div class="tts-note" id="ttsNote">🔊 버튼을 누르면 한국어 발음을 들을 수 있어요.</div>
+</div>
+
+<script>
+  const WORDS = [
+    {
+      id: "nunchi",
+      ep: "EP.01",
+      ko: "눈치",
+      rom: "nun-chi",
+      ar: "الحسّ الاجتماعي: قراءة الموقف ونوايا الآخرين",
+      arSub: "مهارة فهم الجو العام دون كلام",
+      exKo: "눈치가 빠르다",
+      exRom: "nun-chi-ga ppa-reu-da",
+      exAr: "يقرأ الموقف بسرعة"
+    },
+    {
+      id: "eoljuka",
+      ep: "EP.01",
+      ko: "얼죽아",
+      rom: "eol-juk-a",
+      ar: "قهوة مثلجة حتى لو متّ من البرد",
+      arSub: "اختصار: 얼어 죽어도 아이스 아메리카노",
+      exKo: "겨울에도 얼죽아!",
+      exRom: "gyeo-ul-e-do eol-juk-a!",
+      exAr: "حتى في الشتاء، أمريكانو مثلج!"
+    },
+    {
+      id: "kkuljaem",
+      ep: "EP.01",
+      ko: "꿀잼",
+      rom: "kkul-jaem",
+      ar: "ممتع جداً (عسل + متعة)",
+      arSub: "تُستخدم للمسلسلات والألعاب والقصص",
+      exKo: "이 드라마 꿀잼!",
+      exRom: "i deu-ra-ma kkul-jaem!",
+      exAr: "هذا المسلسل ممتع جداً!"
+    },
+    {
+      id: "daebak",
+      ep: "EP.02",
+      ko: "대박",
+      rom: "dae-bak",
+      ar: "واو! / شيء مذهل لا يُصدّق!",
+      arSub: "تعبير مشهور عند المفاجأة أو الإعجاب الشديد",
+      exKo: "헐, 진짜 대박이다!",
+      exRom: "heol, jin-jja dae-bag-i-da!",
+      exAr: "يا إلهي، هذا مذهل حقاً!"
+    },
+    {
+      id: "hwaiting",
+      ep: "EP.02",
+      ko: "화이팅",
+      rom: "hwa-i-ting",
+      ar: "بالتوفيق! / هيا، يمكنك فعلها!",
+      arSub: "كلمة تشجيع قبل الامتحان أو العمل",
+      exKo: "오늘도 화이팅!",
+      exRom: "o-neul-do hwa-i-ting!",
+      exAr: "بالتوفيق اليوم أيضاً!"
+    },
+    {
+      id: "gapbunssa",
+      ep: "EP.02",
+      ko: "갑분싸",
+      rom: "gap-bun-ssa",
+      ar: "برود أو صمت محرج في الجو فجأة!",
+      arSub: "اختصار: 갑자기 분위기 싸해짐",
+      exKo: "말 한마디에 갑분싸...",
+      exRom: "mal han-ma-di-e gap-bun-ssa...",
+      exAr: "بكلمة واحدة صار الجو محرجاً فجأة..."
+    },
+    {
+      id: "sohwakhaeng",
+      ep: "EP.03",
+      ko: "소확행",
+      rom: "so-hwak-haeng",
+      ar: "سعادة صغيرة ومضمونة في اليوم",
+      arSub: "اختصار: 소소하지만 확실한 행복",
+      exKo: "커피 한 잔이 소확행",
+      exRom: "keo-pi han jan-i so-hwak-haeng",
+      exAr: "كوب قهوة هو سعادتي الصغيرة اليومية"
+    },
+    {
+      id: "jmt",
+      ep: "EP.03",
+      ko: "존맛탱",
+      rom: "jon-mat-taeng",
+      ar: "لذيذ لدرجة خيالية!",
+      arSub: "عبارة شبابية شائعة جداً عند تذوق طعام رائع",
+      exKo: "여기 떡볶이 존맛탱!",
+      exRom: "yeo-gi tteok-bok-kki jon-mat-taeng!",
+      exAr: "التوكبوكي هنا لذيذ جداً!"
+    },
+    {
+      id: "menbung",
+      ep: "EP.03",
+      ko: "멘붕",
+      rom: "men-bung",
+      ar: "انهيار ذهني / صدمة مضحكة من المفاجأة",
+      arSub: "اختصار: 멘탈 붕괴 (انهيار العقل)",
+      exKo: "시험 보고 멘붕 왔어",
+      exRom: "si-heom bo-go men-bung wa-sseo",
+      exAr: "تشتت ذهني تماماً بعد الامتحان"
+    }
+  ];
+
+  const QUIZ = [
+    {
+      prompt: "أي كلمة تعني: «قهوة مثلجة حتى في عزّ البرد»؟",
+      options: [
+        { ko: "눈치", rom: "nun-chi", ok: false },
+        { ko: "얼죽아", rom: "eol-juk-a", ok: true },
+        { ko: "꿀잼", rom: "kkul-jaem", ok: false }
+      ],
+      explain: "إجابة صحيحة! 얼죽아 = أمريكانو مثلج حتى في الشتاء."
+    },
+    {
+      prompt: "عندما تشاهد مسلسلاً كورياً رائعاً، ماذا تقول؟",
+      options: [
+        { ko: "꿀잼", rom: "kkul-jaem", ok: true },
+        { ko: "갑분싸", rom: "gap-bun-ssa", ok: false },
+        { ko: "멘붕", rom: "men-bung", ok: false }
+      ],
+      explain: "ممتاز! 꿀잼 تعني ممتع جداً (عسل + متعة)."
+    },
+    {
+      prompt: "أي تعبير يصف «قراءة الموقف وفهم مشاعر الآخرين بسرعة»؟",
+      options: [
+        { ko: "소확행", rom: "so-hwak-haeng", ok: false },
+        { ko: "대박", rom: "dae-bak", ok: false },
+        { ko: "눈치", rom: "nun-chi", ok: true }
+      ],
+      explain: "أحسنت! 눈치 هي الحسّ الاجتماعي في الثقافة الكورية."
+    },
+    {
+      prompt: "عندما تشجع صديقك قبل عمل مهم، ماذا تقول له؟",
+      options: [
+        { ko: "화이팅", rom: "hwa-i-ting", ok: true },
+        { ko: "갑분싸", rom: "gap-bun-ssa", ok: false },
+        { ko: "얼죽아", rom: "eol-juk-a", ok: false }
+      ],
+      explain: "صحيح! 화이팅 تعني بالتوفيق أو يمكنك فعلها."
+    },
+    {
+      prompt: "إذا أكلت طعاماً كورياً لذيذاً جداً، أي كلمة تناسبه؟",
+      options: [
+        { ko: "멘붕", rom: "men-bung", ok: false },
+        { ko: "존맛탱", rom: "jon-mat-taeng", ok: true },
+        { ko: "눈치", rom: "nun-chi", ok: false }
+      ],
+      explain: "رائع! 존맛탱 تعني لذيذ بشكل لا يُصدّق."
+    },
+    {
+      prompt: "ما التعبير الذي يصف «السعادة الصغيرة اليومية» مثل شرب القهوة بهدوء؟",
+      options: [
+        { ko: "소확행", rom: "so-hwak-haeng", ok: true },
+        { ko: "대박", rom: "dae-bak", ok: false },
+        { ko: "갑분싸", rom: "gap-bun-ssa", ok: false }
+      ],
+      explain: "أحسنت! 소확행 تعني سعادة صغيرة ومضمونة."
+    }
+  ];
+
+  const FILTERS = [
+    { key: "ALL", label: "الكل · 전체 (9)" },
+    { key: "EP.01", label: "EP.01 · 기본" },
+    { key: "EP.02", label: "EP.02 · 일상" },
+    { key: "EP.03", label: "EP.03 · 감성·음식" }
+  ];
+
+  let activeTab = sessionStorage.getItem("ar_ko_tab") || "study";
+  let activeFilter = sessionStorage.getItem("ar_ko_filter") || "ALL";
+  let qIdx = 0;
+  let score = 0;
+  let answered = false;
+
+  const filterRow = document.getElementById("filterRow");
+  const studyPane = document.getElementById("studyPane");
+  const quizPane = document.getElementById("quizPane");
+  const btnStudy = document.getElementById("btnStudy");
+  const btnQuiz = document.getElementById("btnQuiz");
+  const learnedCount = document.getElementById("learnedCount");
+  const ttsNote = document.getElementById("ttsNote");
+
+  function speakKo(text) {
+    if (!("speechSynthesis" in window)) {
+      ttsNote.textContent = "이 기기에서는 음성 재생이 지원되지 않아요.";
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ko-KR";
+    u.rate = 0.88;
+    window.speechSynthesis.speak(u);
+  }
+
+  function isLearned(id) {
+    return localStorage.getItem("ar_ko_learned_" + id) === "1";
+  }
+
+  function toggleLearned(id) {
+    const next = isLearned(id) ? "0" : "1";
+    localStorage.setItem("ar_ko_learned_" + id, next);
+    renderStudy();
+  }
+
+  function updateCount() {
+    const cnt = WORDS.filter((w) => isLearned(w.id)).length;
+    learnedCount.textContent = "완료: " + cnt + " / " + WORDS.length;
+  }
+
+  function renderFilters() {
+    filterRow.textContent = "";
+    FILTERS.forEach((f) => {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "filter-pill" + (activeFilter === f.key ? " active" : "");
+      pill.textContent = f.label;
+      pill.addEventListener("click", () => {
+        activeFilter = f.key;
+        sessionStorage.setItem("ar_ko_filter", f.key);
+        renderFilters();
+        renderStudy();
+      });
+      filterRow.appendChild(pill);
+    });
+  }
+
+  function renderStudy() {
+    updateCount();
+    studyPane.textContent = "";
+    const list = activeFilter === "ALL" ? WORDS : WORDS.filter((w) => w.ep === activeFilter);
+    list.forEach((w) => {
+      const done = isLearned(w.id);
+      const card = document.createElement("div");
+      card.className = "word-card" + (done ? " learned" : "");
+
+      const top = document.createElement("div");
+      top.className = "card-top";
+
+      const left = document.createElement("div");
+
+      const epTag = document.createElement("div");
+      epTag.className = "ep-tag";
+      epTag.textContent = w.ep;
+
+      const ko = document.createElement("div");
+      ko.className = "ko-word";
+      ko.textContent = w.ko;
+
+      const rom = document.createElement("div");
+      rom.className = "rom-word";
+      rom.textContent = w.rom;
+
+      left.appendChild(epTag);
+      left.appendChild(ko);
+      left.appendChild(rom);
+
+      const btns = document.createElement("div");
+      btns.className = "card-btns";
+
+      const speakBtn = document.createElement("button");
+      speakBtn.type = "button";
+      speakBtn.className = "icon-btn";
+      speakBtn.textContent = "🔊";
+      speakBtn.addEventListener("click", () => speakKo(w.ko));
+
+      const doneBtn = document.createElement("button");
+      doneBtn.type = "button";
+      doneBtn.className = "icon-btn" + (done ? " done" : "");
+      doneBtn.textContent = done ? "✓ 완료" : "체크";
+      doneBtn.addEventListener("click", () => toggleLearned(w.id));
+
+      btns.appendChild(speakBtn);
+      btns.appendChild(doneBtn);
+      top.appendChild(left);
+      top.appendChild(btns);
+
+      const ar = document.createElement("div");
+      ar.className = "ar-meaning";
+      ar.textContent = w.ar;
+
+      const arSub = document.createElement("div");
+      arSub.className = "ar-sub";
+      arSub.textContent = w.arSub;
+
+      const exBox = document.createElement("div");
+      exBox.className = "ex-box";
+
+      const exLabel = document.createElement("div");
+      exLabel.className = "ex-label";
+      exLabel.textContent = "مثال · 예문";
+
+      const exKoRow = document.createElement("div");
+      exKoRow.className = "ex-ko-row";
+
+      const exKo = document.createElement("div");
+      exKo.className = "ex-ko";
+      exKo.textContent = w.exKo;
+
+      const exSpeak = document.createElement("button");
+      exSpeak.type = "button";
+      exSpeak.className = "icon-btn";
+      exSpeak.textContent = "🔊 예문";
+      exSpeak.addEventListener("click", () => speakKo(w.exKo));
+
+      exKoRow.appendChild(exKo);
+      exKoRow.appendChild(exSpeak);
+
+      const exRom = document.createElement("div");
+      exRom.className = "ex-rom";
+      exRom.textContent = w.exRom;
+
+      const exAr = document.createElement("div");
+      exAr.className = "ex-ar";
+      exAr.textContent = w.exAr;
+
+      exBox.appendChild(exLabel);
+      exBox.appendChild(exKoRow);
+      exBox.appendChild(exRom);
+      exBox.appendChild(exAr);
+
+      card.appendChild(top);
+      card.appendChild(ar);
+      card.appendChild(arSub);
+      card.appendChild(exBox);
+      studyPane.appendChild(card);
+    });
+  }
+
+  function renderQuiz() {
+    quizPane.textContent = "";
+    const box = document.createElement("div");
+    box.className = "quiz-box";
+
+    if (qIdx >= QUIZ.length) {
+      const num = document.createElement("div");
+      num.className = "q-num";
+      num.textContent = "RESULT · 결과";
+
+      const msg = document.createElement("div");
+      msg.className = "q-prompt";
+      msg.textContent = "النتيجة: " + score + " / " + QUIZ.length + " — أحسنت!";
+
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "next-btn";
+      retry.textContent = "다시 풀기 · إعادة الاختبار";
+      retry.addEventListener("click", () => {
+        qIdx = 0;
+        score = 0;
+        answered = false;
+        renderQuiz();
+      });
+
+      box.appendChild(num);
+      box.appendChild(msg);
+      box.appendChild(retry);
+      quizPane.appendChild(box);
+      return;
+    }
+
+    const q = QUIZ[qIdx];
+    const num = document.createElement("div");
+    num.className = "q-num";
+    num.textContent = "QUESTION " + (qIdx + 1) + " / " + QUIZ.length;
+
+    const prompt = document.createElement("div");
+    prompt.className = "q-prompt";
+    prompt.textContent = q.prompt;
+
+    const opts = document.createElement("div");
+    opts.className = "q-opts";
+
+    const fb = document.createElement("div");
+    fb.className = "q-feedback";
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "next-btn";
+    nextBtn.style.display = "none";
+    nextBtn.textContent = qIdx + 1 < QUIZ.length ? "다음 문제 · التالي" : "결과 보기 · النتيجة";
+    nextBtn.addEventListener("click", () => {
+      qIdx += 1;
+      answered = false;
+      renderQuiz();
+    });
+
+    q.options.forEach((o) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+
+      const left = document.createElement("span");
+      left.textContent = o.ko;
+      const right = document.createElement("span");
+      right.style.fontSize = "13px";
+      right.style.opacity = "0.75";
+      right.textContent = o.rom;
+
+      btn.appendChild(left);
+      btn.appendChild(right);
+
+      btn.addEventListener("click", () => {
+        if (answered) return;
+        answered = true;
+        if (o.ok) {
+          score += 1;
+          btn.classList.add("correct");
+          fb.textContent = "✓ " + q.explain;
+        } else {
+          btn.classList.add("wrong");
+          fb.textContent = "✕ " + q.explain;
+        }
+        speakKo(o.ko);
+        nextBtn.style.display = "block";
+      });
+      opts.appendChild(btn);
+    });
+
+    box.appendChild(num);
+    box.appendChild(prompt);
+    box.appendChild(opts);
+    box.appendChild(fb);
+    box.appendChild(nextBtn);
+    quizPane.appendChild(box);
+  }
+
+  function setTab(tab) {
+    activeTab = tab;
+    sessionStorage.setItem("ar_ko_tab", tab);
+    btnStudy.className = "tab-btn" + (tab === "study" ? " active" : "");
+    btnQuiz.className = "tab-btn" + (tab === "quiz" ? " active" : "");
+    filterRow.style.display = tab === "study" ? "flex" : "none";
+    studyPane.style.display = tab === "study" ? "flex" : "none";
+    quizPane.style.display = tab === "quiz" ? "block" : "none";
+    if (tab === "quiz") renderQuiz();
+  }
+
+  btnStudy.addEventListener("click", () => setTab("study"));
+  btnQuiz.addEventListener("click", () => setTab("quiz"));
+
+  renderFilters();
+  renderStudy();
+  setTab(activeTab);
+
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
