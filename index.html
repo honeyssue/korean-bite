@@ -3591,6 +3591,7 @@
     }
     if (battle.role === "host" && room.status === "live" && !battle.startedAt) {
       startBattleClock();
+      return;
     }
     if (room.status === "finished") {
       if (!battle.resultApplied) applyBattleResult();
@@ -3601,7 +3602,7 @@
       claimFinish();
       return;
     }
-    if (activeTab === "battle") renderBattle();
+    updateScoreDom();
   }
 
   async function createRoom() {
@@ -3879,7 +3880,7 @@
       moved = true;
     }
     if (moved) {
-      if (activeTab === "battle") renderBattle();
+      if (activeTab === "battle") updateScoreDom();
       maybeFinish();
     }
   }
@@ -3898,18 +3899,24 @@
     var mineBox = el("div", "fighter me");
     var n1 = el("div", "fighter-name", myName + " · " + t("btYou"));
     mineBox.appendChild(n1);
-    mineBox.appendChild(el("div", "fighter-score", num(myScore)));
+    var s1 = el("div", "fighter-score", num(myScore));
+    s1.id = "bMyScore";
+    mineBox.appendChild(s1);
     var g1 = el("div", "gauge");
     var gi1 = document.createElement("i");
+    gi1.id = "bMyBar";
     gi1.style.width = Math.round(Math.min(1, myProg / BATTLE_Q) * 100) + "%";
     g1.appendChild(gi1);
     mineBox.appendChild(g1);
 
     var oppBox = el("div", "fighter opp");
     oppBox.appendChild(el("div", "fighter-name", oppName || t("btOpp")));
-    oppBox.appendChild(el("div", "fighter-score", num(oppScore)));
+    var s2 = el("div", "fighter-score", num(oppScore));
+    s2.id = "bOppScore";
+    oppBox.appendChild(s2);
     var g2 = el("div", "gauge");
     var gi2 = document.createElement("i");
+    gi2.id = "bOppBar";
     gi2.style.width = Math.round(Math.min(1, oppProg / BATTLE_Q) * 100) + "%";
     g2.appendChild(gi2);
     oppBox.appendChild(g2);
@@ -3918,6 +3925,17 @@
     row.appendChild(el("div", "vs-mark", "VS"));
     row.appendChild(oppBox);
     return row;
+  }
+
+  /* An opponent update must not rebuild the question under the player's
+     finger, so scores are patched in place unless the screen has to change. */
+  function updateScoreDom() {
+    if (!battle) return;
+    var a = $("bMyScore"), b = $("bOppScore"), c = $("bMyBar"), d = $("bOppBar");
+    if (a) a.textContent = num(battle.myScore);
+    if (b) b.textContent = num(battle.oppScore);
+    if (c) c.style.width = Math.round(Math.min(1, battle.myProg / BATTLE_Q) * 100) + "%";
+    if (d) d.style.width = Math.round(Math.min(1, battle.oppProg / BATTLE_Q) * 100) + "%";
   }
 
   function renderBattle() {
@@ -4106,7 +4124,7 @@
     again.type = "button";
     again.addEventListener("click", function () {
       if (battle && battle.mode === "bot") startBotBattle();
-      else { leaveBattle(); openNameSheet("battle"); }
+      else leaveBattle();
     });
     box.appendChild(again);
     var back = el("button", "battle-btn wide ghost", t("btBack"));
