@@ -1,4 +1,4 @@
-const CACHE = "korean-bite-v1";
+const CACHE = "korean-bite-v2";
 const ASSETS = [
   "./",
   "./index.html",

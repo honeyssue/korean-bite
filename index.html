@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="en" dir="ltr" data-wide>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>한국어 한입 · كوري سريع</title>
-<meta name="description" content="كلمات كورية حقيقية من الشوارع — بطاقات كلمات، نطق صوتي، واختبار قصير. 한국어 한입">
+<title>K-Bite · 한국어 한입 · كوري سريع</title>
+<meta name="description" content="K-Bite — Korean from K-dramas and K-pop. 15 real expressions with Korean audio, a quiz and English / Arabic translations. 한국어 한입">
 <meta name="theme-color" content="#1E3A5F">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -12,103 +12,206 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="한국어 한입">
+<meta name="apple-mobile-web-app-title" content="K-Bite">
 <meta property="og:type" content="website">
-<meta property="og:title" content="한국어 한입 · كوري سريع">
-<meta property="og:description" content="كلمات كورية حقيقية مع النطق والاختبار — 한국어 한입">
+<meta property="og:title" content="K-Bite · 한국어 한입 · كوري سريع">
+<meta property="og:description" content="K-Bite — 15 real Korean expressions from K-dramas and K-pop, with audio, quiz and English / Arabic translations.">
 <meta property="og:image" content="icon-512.png">
 <meta name="twitter:card" content="summary">
 <style>
   :root {
-    --bg: #F8F6F2;
+    --bg: #F7F5F1;
     --surface: #FFFFFF;
     --surface-2: #F1ECE3;
-    --text: #1E2430;
-    --muted: #697282;
-    --border: #E5DEC9;
+    --text: #1B2230;
+    --muted: #6B7382;
+    --border: #E6DFCE;
     --primary: #1E3A5F;
+    --primary-2: #2E5E8E;
     --primary-text: #FFFFFF;
-    --gold: #D97706;
-    --gold-bg: #FEF3C7;
+    --gold: #C2700B;
+    --gold-bg: #FDF1D6;
     --ok: #15803D;
     --ok-bg: #DCFCE7;
     --bad: #B91C1C;
     --bad-bg: #FEE2E2;
+    --drama: #6D28D9;
+    --drama-bg: #F1E9FF;
+    --kpop: #BE185D;
+    --kpop-bg: #FDE7F1;
+    --daily: #0F766E;
+    --daily-bg: #D9F7F0;
+    --shadow: 0 1px 2px rgba(27,34,48,.05), 0 10px 26px -18px rgba(27,34,48,.35);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #111622;
-      --surface: #1A2233;
-      --surface-2: #242E42;
-      --text: #F3F4F6;
-      --muted: #9CA3AF;
-      --border: #2D384E;
+      --bg: #0E1420;
+      --surface: #18202F;
+      --surface-2: #232D40;
+      --text: #F2F4F8;
+      --muted: #9AA4B6;
+      --border: #2C3850;
       --primary: #3B82F6;
+      --primary-2: #60A5FA;
       --primary-text: #FFFFFF;
       --gold: #FBBF24;
-      --gold-bg: #3B2D14;
+      --gold-bg: #3A2D12;
       --ok: #4ADE80;
-      --ok-bg: #143322;
+      --ok-bg: #12311F;
       --bad: #F87171;
-      --bad-bg: #3A1919;
+      --bad-bg: #371717;
+      --drama: #C4B5FD;
+      --drama-bg: #2A2144;
+      --kpop: #F9A8D4;
+      --kpop-bg: #3B1B2B;
+      --daily: #5EEAD4;
+      --daily-bg: #10302C;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 26px -18px rgba(0,0,0,.9);
     }
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0;
     padding: 0;
-    background: var(--bg);
+    background:
+      radial-gradient(900px 460px at 50% -8%, rgba(46,94,142,.13), transparent 70%),
+      var(--bg);
     color: var(--text);
-    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
     min-height: 100dvh;
+    -webkit-text-size-adjust: 100%;
+  }
+  body[dir="rtl"] {
+    font-family: "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, "Geeza Pro", "Pretendard", system-ui, sans-serif;
   }
   .wrap {
     max-width: 720px;
     margin: 0 auto;
-    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+    padding: 12px 16px calc(28px + env(safe-area-inset-bottom));
   }
-  .hero {
-    background: var(--primary);
-    color: var(--primary-text);
-    border-radius: 18px;
-    padding: 18px 18px 16px;
-    margin-bottom: 14px;
-  }
-  .ep-badge {
-    display: inline-block;
-    background: rgba(255,255,255,0.16);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    margin-bottom: 8px;
-  }
-  .hero-title {
-    margin: 0;
-    font-family: "Jua", "Pretendard", sans-serif;
-    font-size: 22px;
-    line-height: 1.25;
-  }
-  .hero-ar {
-    margin: 6px 0 0;
-    font-size: 15px;
-    opacity: 0.92;
-    direction: rtl;
-    text-align: right;
-  }
-  .progress-row {
-    margin-top: 12px;
+  .brand-ko { font-family: "Jua", "Pretendard", system-ui, sans-serif; }
+  .iso { unicode-bidi: isolate; }
+  .ex-label .iso { font-weight: 800; }
+
+  /* ---------- top bar ---------- */
+  .topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 12.5px;
-    opacity: 0.9;
+    gap: 10px;
+    padding: 6px 2px 12px;
   }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .brand-mark {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(150deg, var(--primary), var(--primary-2));
+    color: var(--primary-text);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 16px;
+    flex-shrink: 0;
+  }
+  .brand-name { font-size: 15px; font-weight: 800; line-height: 1.2; letter-spacing: -.2px; }
+  .brand-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    box-shadow: var(--shadow);
+    flex-shrink: 0;
+  }
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    line-height: 1.1;
+  }
+  .lang-btn.active { background: var(--primary); color: var(--primary-text); }
+  .lang-btn:not(.active):hover { color: var(--text); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    background: linear-gradient(140deg, #172D4B 0%, #24486F 52%, #2E5E8E 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 18px 18px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 16px 30px -22px rgba(23,45,75,.9);
+    overflow: hidden;
+    position: relative;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: -40px;
+    top: -50px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.16), transparent 65%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,.16);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    margin-bottom: 9px;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.3;
+    font-weight: 800;
+    letter-spacing: -.3px;
+    max-width: 92%;
+  }
+  .hero-sub {
+    margin: 7px 0 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    opacity: .9;
+    max-width: 94%;
+  }
+  .progress-row {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    opacity: .95;
+  }
+  .progress-row #learnedCount { flex-shrink: 0; }
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.22);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #FBBF24, #FDE68A);
+    transition: width .3s ease;
+  }
+
+  /* ---------- tabs ---------- */
   .tabs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
     margin-bottom: 12px;
   }
   .tab-btn {
@@ -116,116 +219,133 @@
     background: var(--surface);
     color: var(--muted);
     border-radius: 12px;
-    padding: 10px;
-    font-size: 14px;
-    font-weight: 700;
+    padding: 10px 4px;
+    font-size: 13px;
+    font-weight: 800;
     cursor: pointer;
+    line-height: 1.15;
+    transition: background .15s, color .15s, border-color .15s;
   }
   .tab-btn.active {
     background: var(--surface-2);
     color: var(--text);
     border-color: var(--gold);
+    box-shadow: inset 0 0 0 1px var(--gold);
   }
+
+  /* ---------- filters ---------- */
   .ep-filter {
     display: flex;
     gap: 6px;
     overflow-x: auto;
-    padding-bottom: 6px;
-    margin-bottom: 10px;
+    padding: 2px 0 8px;
+    margin-bottom: 8px;
+    scrollbar-width: none;
   }
+  .ep-filter::-webkit-scrollbar { display: none; }
   .filter-pill {
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--muted);
     border-radius: 999px;
-    padding: 6px 12px;
+    padding: 7px 12px;
     font-size: 12.5px;
-    font-weight: 700;
+    font-weight: 800;
     white-space: nowrap;
     cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
   }
   .filter-pill.active {
     background: var(--gold-bg);
     color: var(--gold);
     border-color: var(--gold);
   }
-  .cards {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+
+  /* ---------- cards ---------- */
+  .cards { display: flex; flex-direction: column; gap: 12px; }
   .word-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 16px;
-    transition: border-color 0.15s;
+    padding: 15px 16px 16px;
+    box-shadow: var(--shadow);
+    transition: border-color .18s;
   }
-  .word-card.learned {
-    border-color: var(--ok);
-  }
+  .word-card.learned { border-color: var(--ok); }
   .card-top {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 10px;
   }
-  .ep-tag {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--muted);
-    margin-bottom: 2px;
+  .card-head { min-width: 0; }
+  .cat-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+    border-radius: 6px;
+    padding: 3px 7px;
+    margin-bottom: 7px;
   }
+  .cat-drama { background: var(--drama-bg); color: var(--drama); }
+  .cat-kpop { background: var(--kpop-bg); color: var(--kpop); }
+  .cat-daily { background: var(--daily-bg); color: var(--daily); }
   .ko-word {
-    font-size: 30px;
+    font-size: 29px;
     font-weight: 800;
-    letter-spacing: -0.5px;
-    line-height: 1.15;
+    letter-spacing: -.5px;
+    line-height: 1.18;
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: start;
+    word-break: keep-all;
   }
   .rom-word {
     display: inline-block;
-    margin-top: 4px;
+    margin-top: 6px;
     padding: 2px 9px;
     border-radius: 999px;
     background: var(--gold-bg);
     color: var(--gold);
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 12.5px;
+    font-weight: 800;
+    direction: ltr;
+    unicode-bidi: isolate;
   }
-  .card-btns {
-    display: flex;
-    gap: 6px;
-    flex-shrink: 0;
-  }
+  .card-btns { display: flex; gap: 6px; flex-shrink: 0; align-items: flex-start; }
   .icon-btn {
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
     border-radius: 10px;
-    padding: 8px 11px;
+    padding: 8px 10px;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
+    line-height: 1;
+    white-space: nowrap;
   }
+  .icon-btn:active { transform: scale(.96); }
   .icon-btn.done {
     background: var(--ok-bg);
     color: var(--ok);
     border-color: var(--ok);
+    font-size: 11.5px;
+    padding: 9px 10px;
   }
-  .ar-meaning {
+  .meaning {
     margin-top: 12px;
     font-size: 17px;
-    font-weight: 700;
-    line-height: 1.5;
-    direction: rtl;
-    text-align: right;
+    font-weight: 800;
+    line-height: 1.45;
   }
-  .ar-sub {
-    margin-top: 3px;
-    font-size: 13.5px;
+  .meaning-sub {
+    margin-top: 4px;
+    font-size: 13px;
     color: var(--muted);
-    direction: rtl;
-    text-align: right;
+    line-height: 1.5;
   }
   .ex-box {
     margin-top: 12px;
@@ -234,12 +354,12 @@
     padding: 11px 13px;
   }
   .ex-label {
-    font-size: 11.5px;
-    font-weight: 700;
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: .3px;
+    text-transform: uppercase;
     color: var(--gold);
-    margin-bottom: 4px;
-    direction: rtl;
-    text-align: right;
+    margin-bottom: 5px;
   }
   .ex-ko-row {
     display: flex;
@@ -249,76 +369,97 @@
   }
   .ex-ko {
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 800;
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: start;
   }
+  .ex-ko-row .icon-btn { padding: 6px 8px; font-size: 11.5px; }
   .ex-rom {
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--muted);
-    margin-top: 2px;
+    margin-top: 3px;
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: start;
   }
-  .ex-ar {
-    margin-top: 6px;
-    font-size: 14.5px;
-    direction: rtl;
-    text-align: right;
+  .ex-tr { margin-top: 7px; font-size: 14px; line-height: 1.45; }
+  .tip {
+    margin-top: 11px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    padding-inline-start: 11px;
+    border-inline-start: 3px solid var(--gold);
   }
+  .tip-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2px;
+  }
+
+  /* ---------- quiz ---------- */
   .quiz-box {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 18px;
+    box-shadow: var(--shadow);
   }
   .q-num {
-    font-size: 12.5px;
-    font-weight: 700;
+    font-size: 11.5px;
+    font-weight: 900;
+    letter-spacing: .4px;
     color: var(--gold);
-    margin-bottom: 6px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
   }
   .q-prompt {
     font-size: 17px;
-    font-weight: 700;
-    direction: rtl;
-    text-align: right;
-    margin-bottom: 14px;
-    line-height: 1.45;
+    font-weight: 800;
+    margin-bottom: 15px;
+    line-height: 1.5;
   }
-  .q-opts {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
+  .q-opts { display: flex; flex-direction: column; gap: 9px; }
   .opt-btn {
     width: 100%;
-    text-align: left;
+    text-align: start;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
     border-radius: 12px;
     padding: 13px 14px;
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 17px;
+    font-weight: 800;
     cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
   }
-  .opt-btn.correct {
-    background: var(--ok-bg);
-    border-color: var(--ok);
-    color: var(--ok);
+  .opt-btn .opt-ko { direction: ltr; unicode-bidi: isolate; }
+  .opt-btn .opt-rom {
+    font-size: 12px;
+    font-weight: 700;
+    opacity: .65;
+    direction: ltr;
+    unicode-bidi: isolate;
   }
-  .opt-btn.wrong {
-    background: var(--bad-bg);
-    border-color: var(--bad);
-    color: var(--bad);
-  }
+  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+  .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+  .opt-btn:disabled { cursor: default; }
   .q-feedback {
-    margin-top: 12px;
+    margin-top: 13px;
     font-size: 14px;
-    font-weight: 600;
-    direction: rtl;
-    text-align: right;
+    font-weight: 700;
+    line-height: 1.5;
   }
+  .q-feedback.ok { color: var(--ok); }
+  .q-feedback.bad { color: var(--bad); }
   .next-btn {
     margin-top: 14px;
     width: 100%;
@@ -326,452 +467,854 @@
     background: var(--primary);
     color: var(--primary-text);
     border-radius: 12px;
-    padding: 12px;
+    padding: 13px;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
   }
-  .tts-note {
-    margin-top: 10px;
+  .score-big {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -.5px;
+    margin: 4px 0 2px;
+  }
+
+  /* ---------- vote board ---------- */
+  .vote-head h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -.2px;
+  }
+  .vote-head p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .beta-chip {
+    display: inline-block;
+    margin-top: 9px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gold);
+    background: var(--gold-bg);
+    border-radius: 999px;
+    padding: 4px 9px;
+  }
+  .vote-list { display: flex; flex-direction: column; gap: 9px; margin-top: 13px; }
+  .vote-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 12px;
+    box-shadow: var(--shadow);
+  }
+  .vote-main { flex: 1; min-width: 0; }
+  .vote-ko {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.2;
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: start;
+  }
+  .vote-mean {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+  .vote-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 11px;
+    padding: 9px 11px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 74px;
+  }
+  .vote-btn.voted { background: var(--kpop-bg); color: var(--kpop); border-color: var(--kpop); }
+  .vote-count {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-top: 4px;
+    text-align: center;
+  }
+  .request-box {
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+  }
+  .request-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .request-form { display: flex; gap: 7px; }
+  .request-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 11px;
+    padding: 11px 12px;
+    font-size: 14px;
+    font-family: inherit;
+  }
+  .request-input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .request-add {
+    border: 0;
+    background: var(--primary);
+    color: var(--primary-text);
+    border-radius: 11px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .request-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .request-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .req-del {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 15px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 2px 4px;
+  }
+  .request-empty { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+
+  .sub-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 14px 15px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #C4302B 0%, #E23B30 100%);
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 14px 26px -20px rgba(196,48,43,.95);
+  }
+  .sub-banner:active { transform: scale(.995); }
+  .sub-play {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    display: grid; place-items: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .sub-text { flex: 1; min-width: 0; }
+  .sub-title { font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+  .sub-sub { font-size: 12px; opacity: .92; margin-top: 2px; line-height: 1.4; }
+  .sub-cta {
+    flex-shrink: 0;
+    background: #fff;
+    color: #C4302B;
+    border-radius: 999px;
+    padding: 8px 12px;
     font-size: 12px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .tts-note {
+    margin-top: 16px;
+    font-size: 11.5px;
     color: var(--muted);
     text-align: center;
+    line-height: 1.5;
+  }
+  footer {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.6;
+  }
+  footer b { color: var(--text); font-weight: 800; }
+  /* Arabic: no letter-spacing (it breaks joining) and no faux-caps */
+  [dir="rtl"] .cat-badge,
+  [dir="rtl"] .ex-label,
+  [dir="rtl"] .q-num,
+  [dir="rtl"] .tip-label {
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 11px;
+  }
+  [dir="rtl"] .hero-badge { letter-spacing: 0; }
+  @media (max-width: 380px) {
+    .ko-word { font-size: 26px; }
+    .brand-sub { display: none; }
+    .tab-btn { font-size: 12px; }
   }
 </style>
 </head>
-<body>
+<body dir="ltr">
 <div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">K</div>
+      <div>
+        <div class="brand-name">K-Bite</div>
+        <div class="brand-sub" id="brandSub">한국어 한입 · K-drama &amp; K-pop Korean</div>
+      </div>
+    </div>
+    <div class="lang-switch" role="group" id="langGroup" aria-label="Language">
+      <button class="lang-btn active" id="btnEn" type="button" aria-pressed="true">EN</button>
+      <button class="lang-btn" id="btnAr" type="button" lang="ar" aria-pressed="false">العربية</button>
+    </div>
+  </header>
+
   <section class="hero">
-    <div class="ep-badge">EP. 01 ~ 03 · REAL KOREAN</div>
-    <h1 class="hero-title">이 말들, 한국인만 씁니다</h1>
-    <p class="hero-ar">كلمات لا يفهمها إلا الكوريون — اضغط للاستماع والتدريب</p>
+    <div class="hero-badge" id="heroBadge">EP. 01–03 · K-DRAMA &amp; K-POP</div>
+    <h1 class="hero-title" id="heroTitle">Korean you hear in every K-drama</h1>
+    <p class="hero-sub" id="heroSub">15 lines and slang from dramas, K-pop and daily life. Tap 🔊 to hear it.</p>
     <div class="progress-row">
-      <span id="learnedCount">완료: 0 / 9</span>
-      <span>아랍어권 한국어 쇼츠 복습</span>
+      <span id="learnedCount">Learned 0 / 15</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     </div>
   </section>
 
-  <div class="tabs">
-    <button class="tab-btn active" id="btnStudy" type="button">📖 단어 카드 · بطاقات</button>
-    <button class="tab-btn" id="btnQuiz" type="button">🎯 퀴즈 · اختبار</button>
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" id="tabStudy" type="button" role="tab" aria-selected="true">📖 Cards</button>
+    <button class="tab-btn" id="tabQuiz" type="button" role="tab" aria-selected="false">🎯 Quiz</button>
+    <button class="tab-btn" id="tabVote" type="button" role="tab" aria-selected="false">💜 Vote</button>
   </div>
 
   <div id="filterRow" class="ep-filter"></div>
   <div id="studyPane" class="cards"></div>
   <div id="quizPane" style="display:none;"></div>
-  <div class="tts-note" id="ttsNote">🔊 버튼을 누르면 한국어 발음을 들을 수 있어요.</div>
+  <div id="votePane" style="display:none;"></div>
+  <div class="tts-note" id="ttsNote">Tap 🔊 on any card to hear the Korean aloud.</div>
+  <footer><b>K-Bite</b> · 한국어 한입 · <span id="footNote">K-drama &amp; K-pop edition · v2</span></footer>
 </div>
 
 <script>
-  const WORDS = [
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------
+   *  Content
+   * ------------------------------------------------------------------ */
+  var WORDS = [
     {
-      id: "nunchi",
-      ep: "EP.01",
-      ko: "눈치",
-      rom: "nun-chi",
-      ar: "الحسّ الاجتماعي: قراءة الموقف ونوايا الآخرين",
-      arSub: "مهارة فهم الجو العام دون كلام",
-      exKo: "눈치가 빠르다",
-      exRom: "nun-chi-ga ppa-reu-da",
-      exAr: "يقرأ الموقف بسرعة"
+      id: "bogo-sipeosseo", cat: "drama", ko: "보고 싶었어", rom: "bo-go si-peo-sseo",
+      en: "I missed you", enSub: "The line every K-drama reunion is built on",
+      ar: "وحشتني", arSub: "أشهر جملة لقاء في الدراما الكورية — ومعناها: افتقدتك",
+      exKo: "진짜 많이 보고 싶었어", exRom: "jin-jja ma-ni bo-go si-peo-sseo",
+      exEn: "I really, really missed you.", exAr: "وحشتني كثير… كثير.",
+      tipEn: "Said quietly to a lover or a close friend — with a long look in the eyes, as in the dramas.",
+      tipAr: "تُقال بهدوء لحبيب أو صديق مقرّب، مع نظرة طويلة في العينين — مثل الدراما بالضبط."
     },
     {
-      id: "eoljuka",
-      ep: "EP.01",
-      ko: "얼죽아",
-      rom: "eol-juk-a",
-      ar: "قهوة مثلجة حتى لو متّ من البرد",
-      arSub: "اختصار: 얼어 죽어도 아이스 아메리카노",
-      exKo: "겨울에도 얼죽아!",
-      exRom: "gyeo-ul-e-do eol-juk-a!",
-      exAr: "حتى في الشتاء، أمريكانو مثلج!"
+      id: "simkung", cat: "drama", ko: "심쿵", rom: "sim-kung",
+      en: "Heart-flutter (thump!)", enSub: "The sound your heart makes when someone suddenly melts you",
+      ar: "خفقان القلب", arSub: "إحساس القلب لما يذوب فجأة — كأنك تسمع «دقّ… دقّ»",
+      exKo: "그 미소에 심쿵했어", exRom: "geu mi-so-e sim-kung-hae-sseo",
+      exEn: "That smile made my heart skip.", exAr: "ابتسامته خلّت قلبي يخفق.",
+      tipEn: "For a crush, an idol's smile, or a drama scene that gets you.",
+      tipAr: "لشخص تحبه، أو ابتسامة بايس، أو مشهد دراما يقلب قلبك."
     },
     {
-      id: "kkuljaem",
-      ep: "EP.01",
-      ko: "꿀잼",
-      rom: "kkul-jaem",
-      ar: "ممتع جداً (عسل + متعة)",
-      arSub: "تُستخدم للمسلسلات والألعاب والقصص",
-      exKo: "이 드라마 꿀잼!",
-      exRom: "i deu-ra-ma kkul-jaem!",
-      exAr: "هذا المسلسل ممتع جداً!"
+      id: "micheosseo", cat: "drama", ko: "미쳤어?!", rom: "mi-cheo-sseo",
+      en: "Are you crazy?! / No way?!", enSub: "Shock, disbelief or “this is unbelievably good” — the tone decides",
+      ar: "مجنون؟! / مستحيل!", arSub: "صدمة أو عدم تصديق أو «هذا حلو لدرجة ما تنصدّق» — النبرة هي اللي تحدّد",
+      exKo: "미쳤어?! 여기 진짜 예쁘다", exRom: "mi-cheo-sseo?! yeo-gi jin-jja ye-ppeu-da",
+      exEn: "Are you for real?! This place is gorgeous.", exAr: "مجنون؟! هذا المكان حلو بشكل مو طبيعي.",
+      tipEn: "Often not an insult: seeing a stunning view, fans shout 미쳤어! in awe.",
+      tipAr: "غالبًا مو إهانة: قدام منظر يجنّن، المعجبون يصرخون 미쳤어! من الإعجاب."
     },
     {
-      id: "daebak",
-      ep: "EP.02",
-      ko: "대박",
-      rom: "dae-bak",
-      ar: "واو! / شيء مذهل لا يُصدّق!",
-      arSub: "تعبير مشهور عند المفاجأة أو الإعجاب الشديد",
-      exKo: "헐, 진짜 대박이다!",
-      exRom: "heol, jin-jja dae-bag-i-da!",
-      exAr: "يا إلهي، هذا مذهل حقاً!"
+      id: "gwaenchana", cat: "drama", ko: "괜찮아", rom: "gwaen-chan-a",
+      en: "It's okay / I'm fine / Don't worry", enSub: "The softest word in Korean — comfort, forgiveness, or a cool “I'm fine”",
+      ar: "عادي / ما في مشكلة / أنا بخير", arSub: "أحنّ كلمة في الكورية — مواساة أو مسامحة أو «أنا بخير» ببرود",
+      exKo: "괜찮아, 내가 있을게", exRom: "gwaen-chan-a, nae-ga i-sseul-ge",
+      exEn: "It's okay, I'm here for you.", exAr: "عادي، أنا معك.",
+      tipEn: "In dramas it is either a warm hug in one word, or a door closing on a relationship.",
+      tipAr: "في الدراما إما تكون عناقًا دافئًا بكلمة واحدة، وإما بابًا ينغلق على علاقة."
     },
     {
-      id: "hwaiting",
-      ep: "EP.02",
-      ko: "화이팅",
-      rom: "hwa-i-ting",
-      ar: "بالتوفيق! / هيا، يمكنك فعلها!",
-      arSub: "كلمة تشجيع قبل الامتحان أو العمل",
-      exKo: "오늘도 화이팅!",
-      exRom: "o-neul-do hwa-i-ting!",
-      exAr: "بالتوفيق اليوم أيضاً!"
+      id: "choeae", cat: "kpop", ko: "최애", rom: "choe-ae",
+      en: "Your ultimate bias — No.1 favourite", enSub: "최고로 애정하는: used for idols, actors, even a menu item",
+      ar: "البايس — مفضّلك الأول", arSub: "«الأكثر حبًا»: تُستخدم للآيدولز والممثلين وحتى لطبق في القائمة",
+      exKo: "내 최애는 방탄소년단이야", exRom: "nae choe-ae-neun bang-tan-so-nyeon-dan-i-ya",
+      exEn: "My ult bias is BTS.", exAr: "بياستي الأول BTS.",
+      tipEn: "Every fan has one 최애 and a long list of 차애 (second favourites).",
+      tipAr: "لكل معجب بايس واحد وقائمة طويلة من «سكند بايس» — المفضّل الثاني."
     },
     {
-      id: "gapbunssa",
-      ep: "EP.02",
-      ko: "갑분싸",
-      rom: "gap-bun-ssa",
-      ar: "برود أو صمت محرج في الجو فجأة!",
-      arSub: "اختصار: 갑자기 분위기 싸해짐",
-      exKo: "말 한마디에 갑분싸...",
-      exRom: "mal han-ma-di-e gap-bun-ssa...",
-      exAr: "بكلمة واحدة صار الجو محرجاً فجأة..."
+      id: "ipdeok", cat: "kpop", ko: "입덕", rom: "ip-deok",
+      en: "Getting pulled into a fandom", enSub: "입문 + 덕질: the moment you fall for a group or a drama and can't get out",
+      ar: "دخول الفاندوم", arSub: "«دخول» + «هوس المعجبين»: لحظة تقع في حب فرقة أو دراما وما تقدر تطلع منها",
+      exKo: "이 드라마 보고 입덕했어", exRom: "i deu-ra-ma bo-go ip-deok-hae-sseo",
+      exEn: "This drama turned me into a fan.", exAr: "هذي الدراما خلّتني أدخل الفاندوم.",
+      tipEn: "Say it about the drama that made you a fan. Leaving is 탈덕 — harder than it sounds.",
+      tipAr: "تقولها عن الدراما اللي خلّتك معجبًا. والخروج اسمه 탈덕 — أصعب مما يبدو."
     },
     {
-      id: "sohwakhaeng",
-      ep: "EP.03",
-      ko: "소확행",
-      rom: "so-hwak-haeng",
-      ar: "سعادة صغيرة ومضمونة في اليوم",
-      arSub: "اختصار: 소소하지만 확실한 행복",
-      exKo: "커피 한 잔이 소확행",
-      exRom: "keo-pi han jan-i so-hwak-haeng",
-      exAr: "كوب قهوة هو سعادتي الصغيرة اليومية"
+      id: "nunchi", cat: "daily", ko: "눈치", rom: "nun-chi",
+      en: "Reading the room", enSub: "The social sense Koreans expect you to have — catching the mood without being told",
+      ar: "قراءة الموقف — الحسّ الاجتماعي", arSub: "إنك تفهم الجو ومزاج الناس بدون ما يقولون لك",
+      exKo: "눈치가 빠르다", exRom: "nun-chi-ga ppa-reu-da",
+      exEn: "You're quick to read the room.", exAr: "أنت سريع في قراءة الموقف.",
+      tipEn: "To praise someone: 눈치가 빠르다 (quick nunchi). One of the most Korean ideas there is.",
+      tipAr: "للمدح: 눈치가 빠르다 — «حسّه الاجتماعي سريع». من أكثر المفاهيم أصالةً في الثقافة الكورية."
     },
     {
-      id: "jmt",
-      ep: "EP.03",
-      ko: "존맛탱",
-      rom: "jon-mat-taeng",
-      ar: "لذيذ لدرجة خيالية!",
-      arSub: "عبارة شبابية شائعة جداً عند تذوق طعام رائع",
-      exKo: "여기 떡볶이 존맛탱!",
-      exRom: "yeo-gi tteok-bok-kki jon-mat-taeng!",
-      exAr: "التوكبوكي هنا لذيذ جداً!"
+      id: "eoljuka", cat: "daily", ko: "얼죽아", rom: "eol-juk-a",
+      en: "Iced coffee even if I freeze to death", enSub: "Short for 얼어 죽어도 아이스 아메리카노 — iced americano even in winter",
+      ar: "قهوة مثلّجة ولو أموت من البرد", arSub: "اختصار: «أموت برد بس أشرب أمريكانو مثلّج» — في عزّ الشتا",
+      exKo: "겨울에도 얼죽아!", exRom: "gyeo-ul-e-do eol-juk-a!",
+      exEn: "Iced americano even in winter!", exAr: "في الشتا بعد! أمريكانو مثلّج!",
+      tipEn: "Freezing January morning, ordering iced americano: that is 얼죽아 energy.",
+      tipAr: "صباح يناير المتجمّد وكوب أمريكانو مثلّج — هذي روح 얼죽아."
     },
     {
-      id: "menbung",
-      ep: "EP.03",
-      ko: "멘붕",
-      rom: "men-bung",
-      ar: "انهيار ذهني / صدمة مضحكة من المفاجأة",
-      arSub: "اختصار: 멘탈 붕괴 (انهيار العقل)",
-      exKo: "시험 보고 멘붕 왔어",
-      exRom: "si-heom bo-go men-bung wa-sseo",
-      exAr: "تشتت ذهني تماماً بعد الامتحان"
+      id: "kkuljaem", cat: "daily", ko: "꿀잼", rom: "kkul-jaem",
+      en: "Seriously fun", enSub: "Honey (꿀) + fun (재미): so good it feels sweet",
+      ar: "ممتع مرة", arSub: "«عسل» + «متعة»: حلو لدرجة إنه يذوّب",
+      exKo: "이 드라마 꿀잼!", exRom: "i deu-ra-ma kkul-jaem!",
+      exEn: "This drama is so good!", exAr: "هذي الدراما ممتعة مرة!",
+      tipEn: "For dramas, games and variety shows. The opposite is 노잼 (no fun).",
+      tipAr: "للمسلسلات والألعاب وبرامج الترفيه. عكسها 노잼 — «بلا متعة»."
+    },
+    {
+      id: "daebak", cat: "daily", ko: "대박", rom: "dae-bak",
+      en: "No way! / That's insane (in the best way)", enSub: "The all-purpose reaction to something surprising or amazing",
+      ar: "يا سلام! / شيء خرافي!", arSub: "ردّة الفعل الجاهزة لكل شي مفاجئ أو رهيب",
+      exKo: "헐, 진짜 대박이다!", exRom: "heol, jin-jja dae-bag-i-da!",
+      exEn: "Whoa, that's crazy good!", exAr: "يا إلهي، هذا خرافي فعلًا!",
+      tipEn: "A 2010s slang word that never left. Double it for emphasis: 대박 대박.",
+      tipAr: "كلمة شبابية انتشرت في العقد الماضي وما اختفت. وتتكرّر للتأكيد: 대박 대박."
+    },
+    {
+      id: "hwaiting", cat: "daily", ko: "화이팅", rom: "hwa-i-ting",
+      en: "You got this! / Fighting!", enSub: "Cheer from the English “fighting” — said before exams, dates and work",
+      ar: "شدّ حيلك! / يلا!", arSub: "تشجيع مأخوذ من كلمة fighting الإنجليزية — قبل الامتحان أو الموعد أو الشغل",
+      exKo: "오늘도 화이팅!", exRom: "o-neul-do hwa-i-ting!",
+      exEn: "Let's make today count!", exAr: "شدّ حيلك اليوم بعد!",
+      tipEn: "The standard reply is 화이팅 back — cheer goes both ways.",
+      tipAr: "الردّ المعتاد «화이팅» بعد — التشجيع يروح ويجي."
+    },
+    {
+      id: "gapbunssa", cat: "daily", ko: "갑분싸", rom: "gap-bun-ssa",
+      en: "The mood suddenly went ice-cold", enSub: "Short for 갑자기 분위기 싸해짐 — a joke or remark that kills the vibe",
+      ar: "الجو برد فجأة", arSub: "اختصار: «انقلب الجو بارد على غفلة» — مزحة أو كلمة تقتل الجو",
+      exKo: "말 한마디에 갑분싸...", exRom: "mal han-ma-di-e gap-bun-ssa...",
+      exEn: "One remark and the mood went cold...", exAr: "بكلمة واحدة… الجو برد!",
+      tipEn: "When someone says the wrong thing and the whole table goes quiet — that's 갑분싸.",
+      tipAr: "لما يقول أحد شي ما ينقال ويسكت الجميع على الطاولة — هذي لحظة 갑분싸."
+    },
+    {
+      id: "sohwakhaeng", cat: "daily", ko: "소확행", rom: "so-hwak-haeng",
+      en: "Small but certain happiness", enSub: "Short for 소소하지만 확실한 행복 — tiny daily joys you can count on",
+      ar: "سعادة صغيرة مضمونة", arSub: "اختصار: «سعادة صغيرة جدًا لكنها مضمونة» — أفراح يومية بسيطة",
+      exKo: "커피 한 잔이 소확행", exRom: "keo-pi han jan-i so-hwak-haeng",
+      exEn: "A cup of coffee is my small certain happiness.", exAr: "فنجان قهوة = سعادتي الصغيرة المضمونة.",
+      tipEn: "A cup of coffee, a walk home, a warm blanket: all 소확행.",
+      tipAr: "فنجان قهوة، مشي عالبيت، بطانية دافية — كلها 소확행."
+    },
+    {
+      id: "jonmattaeng", cat: "daily", ko: "존맛탱", rom: "jon-mat-taeng",
+      en: "Insanely delicious", enSub: "존- is a strong slang intensifier, 탱 makes it playful. Friends only!",
+      ar: "لذيذ بشكل مو طبيعي", arSub: "المقطع 존- يشدّد المعنى في العامية، و탱 يضيف خفة. للأصدقاء بس!",
+      exKo: "여기 떡볶이 존맛탱!", exRom: "yeo-gi tteok-bok-kki jon-mat-taeng!",
+      exEn: "The tteokbokki here is insanely good!", exAr: "التوكبوكي هنا لذيذ بشكل مو طبيعي!",
+      tipEn: "Food-reviewer tone. Say it with your mouth full and it lands even better.",
+      tipAr: "بنبرة تقييم طعام — والأحلى إنك تقولها وفمك ممتلئ."
+    },
+    {
+      id: "menbung", cat: "daily", ko: "멘붕", rom: "men-bung",
+      en: "Mental breakdown / brain short-circuit", enSub: "Short for 멘탈 붕괴 (mental collapse) — comedic panic",
+      ar: "انهيار ذهني / مخي وقف", arSub: "اختصار «انهيار المِنتال» — صدمة تُقال بضحك",
+      exKo: "시험 보고 멘붕 왔어", exRom: "si-heom bo-go men-bung wa-sseo",
+      exEn: "That exam completely short-circuited my brain.", exAr: "الامتحان خلّى مخي يقف.",
+      tipEn: "You can 멘붕 over an exam, a bill, or a plot twist.",
+      tipAr: "ممكن يجيك 멘붕 من امتحان أو فاتورة أو تويست ما توقّعته."
     }
   ];
 
-  const QUIZ = [
+  var QUIZ = [
     {
-      prompt: "أي كلمة تعني: «قهوة مثلجة حتى في عزّ البرد»؟",
       options: [
-        { ko: "눈치", rom: "nun-chi", ok: false },
-        { ko: "얼죽아", rom: "eol-juk-a", ok: true },
-        { ko: "꿀잼", rom: "kkul-jaem", ok: false }
+        { ko: "보고 싶었어", rom: "bo-go si-peo-sseo", ok: true },
+        { ko: "괜찮아", rom: "gwaen-chan-a", ok: false },
+        { ko: "심쿵", rom: "sim-kung", ok: false }
       ],
-      explain: "إجابة صحيحة! 얼죽아 = أمريكانو مثلج حتى في الشتاء."
+      en: { prompt: "Which line means “I missed you”?", explain: "보고 싶었어 — the reunion line of every K-drama." },
+      ar: { prompt: "أي عبارة معناها «وحشتني»؟", explain: "보고 싶었어 — جملة اللقاء في كل دراما كورية." }
     },
     {
-      prompt: "عندما تشاهد مسلسلاً كورياً رائعاً، ماذا تقول؟",
       options: [
-        { ko: "꿀잼", rom: "kkul-jaem", ok: true },
-        { ko: "갑분싸", rom: "gap-bun-ssa", ok: false },
-        { ko: "멘붕", rom: "men-bung", ok: false }
-      ],
-      explain: "ممتاز! 꿀잼 تعني ممتع جداً (عسل + متعة)."
-    },
-    {
-      prompt: "أي تعبير يصف «قراءة الموقف وفهم مشاعر الآخرين بسرعة»؟",
-      options: [
-        { ko: "소확행", rom: "so-hwak-haeng", ok: false },
-        { ko: "대박", rom: "dae-bak", ok: false },
-        { ko: "눈치", rom: "nun-chi", ok: true }
-      ],
-      explain: "أحسنت! 눈치 هي الحسّ الاجتماعي في الثقافة الكورية."
-    },
-    {
-      prompt: "عندما تشجع صديقك قبل عمل مهم، ماذا تقول له؟",
-      options: [
-        { ko: "화이팅", rom: "hwa-i-ting", ok: true },
-        { ko: "갑분싸", rom: "gap-bun-ssa", ok: false },
-        { ko: "얼죽아", rom: "eol-juk-a", ok: false }
-      ],
-      explain: "صحيح! 화이팅 تعني بالتوفيق أو يمكنك فعلها."
-    },
-    {
-      prompt: "إذا أكلت طعاماً كورياً لذيذاً جداً، أي كلمة تناسبه؟",
-      options: [
+        { ko: "심쿵", rom: "sim-kung", ok: true },
         { ko: "멘붕", rom: "men-bung", ok: false },
-        { ko: "존맛탱", rom: "jon-mat-taeng", ok: true },
-        { ko: "눈치", rom: "nun-chi", ok: false }
-      ],
-      explain: "رائع! 존맛탱 تعني لذيذ بشكل لا يُصدّق."
-    },
-    {
-      prompt: "ما التعبير الذي يصف «السعادة الصغيرة اليومية» مثل شرب القهوة بهدوء؟",
-      options: [
-        { ko: "소확행", rom: "so-hwak-haeng", ok: true },
-        { ko: "대박", rom: "dae-bak", ok: false },
         { ko: "갑분싸", rom: "gap-bun-ssa", ok: false }
       ],
-      explain: "أحسنت! 소확행 تعني سعادة صغيرة ومضمونة."
+      en: { prompt: "Your bias smiles and your heart goes thump. Which word is that?", explain: "심쿵! The word itself sounds like a heartbeat." },
+      ar: { prompt: "يبتسم البايس وقلبك يدقّ — أي كلمة تصف هذا؟", explain: "심쿵! الكلمة نفسها تحاكي صوت دقّة القلب." }
+    },
+    {
+      options: [
+        { ko: "미쳤어", rom: "mi-cheo-sseo", ok: true },
+        { ko: "화이팅", rom: "hwa-i-ting", ok: false },
+        { ko: "소확행", rom: "so-hwak-haeng", ok: false }
+      ],
+      en: { prompt: "A character gasps “Are you crazy?!” at something unbelievable. Which word?", explain: "미쳤어?! — shock or awe, depending on the tone." },
+      ar: { prompt: "تشهق الشخصية «مجنون؟!» قدام شي ما ينصدّق — أي عبارة؟", explain: "미쳤어?! — صدمة أو إعجاب، والنبرة تحدّد." }
+    },
+    {
+      options: [
+        { ko: "괜찮아", rom: "gwaen-chan-a", ok: true },
+        { ko: "대박", rom: "dae-bak", ok: false },
+        { ko: "존맛탱", rom: "jon-mat-taeng", ok: false }
+      ],
+      en: { prompt: "A friend is crying. You want to say “It's okay, I'm here.”", explain: "괜찮아 is the comfort word — soft and warm." },
+      ar: { prompt: "صديقك يبكي وتقول له «عادي، أنا معك».", explain: "괜찮아 هي كلمة المواساة — ناعمة ودافية." }
+    },
+    {
+      options: [
+        { ko: "최애", rom: "choe-ae", ok: true },
+        { ko: "입덕", rom: "ip-deok", ok: false },
+        { ko: "눈치", rom: "nun-chi", ok: false }
+      ],
+      en: { prompt: "What do K-pop fans call their No.1 favourite member?", explain: "최애 — your ultimate bias." },
+      ar: { prompt: "ماذا يسمّي معجبو الكيبوب عضوهم المفضّل الأول؟", explain: "최애 — بايسك الأول." }
+    },
+    {
+      options: [
+        { ko: "입덕", rom: "ip-deok", ok: true },
+        { ko: "멘붕", rom: "men-bung", ok: false },
+        { ko: "얼죽아", rom: "eol-juk-a", ok: false }
+      ],
+      en: { prompt: "One episode later you're a fan for life. What happened?", explain: "입덕 — you fell into the fandom. Welcome." },
+      ar: { prompt: "حلقة واحدة خلّتك معجبًا مدى الحياة — شنو صار؟", explain: "입덕 — دخلت الفاندوم. أهلًا فيك." }
+    },
+    {
+      options: [
+        { ko: "얼죽아", rom: "eol-juk-a", ok: true },
+        { ko: "꿀잼", rom: "kkul-jaem", ok: false },
+        { ko: "화이팅", rom: "hwa-i-ting", ok: false }
+      ],
+      en: { prompt: "It's freezing outside and your friend still orders iced americano. Which word fits?", explain: "얼죽아: iced coffee even if you freeze." },
+      ar: { prompt: "الجو متجمّد وصديقك يطلب أمريكانو مثلّج — أي كلمة تناسبه؟", explain: "얼죽아: قهوة مثلّجة ولو مت برد." }
+    },
+    {
+      options: [
+        { ko: "갑분싸", rom: "gap-bun-ssa", ok: true },
+        { ko: "소확행", rom: "so-hwak-haeng", ok: false },
+        { ko: "최애", rom: "choe-ae", ok: false }
+      ],
+      en: { prompt: "Someone cracks a joke and the whole table goes silent. What is that?", explain: "갑분싸 — the vibe dropped below zero." },
+      ar: { prompt: "يمزح أحدهم فيسكت الجميع — شنو هذي؟", explain: "갑분싸 — الجو نزل تحت الصفر." }
     }
   ];
 
-  const FILTERS = [
-    { key: "ALL", label: "الكل · 전체 (9)" },
-    { key: "EP.01", label: "EP.01 · 기본" },
-    { key: "EP.02", label: "EP.02 · 일상" },
-    { key: "EP.03", label: "EP.03 · 감성·음식" }
+  var CANDIDATES = [
+    { id: "saranghae", ko: "사랑해", rom: "sa-rang-hae", cat: "drama", en: "I love you", ar: "أحبك" },
+    { id: "gajima", ko: "가지마", rom: "ga-ji-ma", cat: "drama", en: "Don't go", ar: "لا تروح" },
+    { id: "eojjeoltibi", ko: "어쩔티비", rom: "eo-jjeol-ti-bi", cat: "daily", en: "So what? Deal with it (playful)", ar: "وش بتسوي؟ تصرّف (بمزح)" },
+    { id: "jjajeungna", ko: "짜증나", rom: "jja-jeung-na", cat: "daily", en: "This is so annoying", ar: "هذا يقهر!" },
+    { id: "deokjil", ko: "덕질", rom: "deok-jil", cat: "kpop", en: "Living the fandom life", ar: "عيشة الفاندوم — ملاحقة فرقتك المفضلة" },
+    { id: "ppaebak", ko: "빼박", rom: "ppae-bak", cat: "daily", en: "100% certain, no doubt", ar: "أكيد ١٠٠٪" }
   ];
 
-  let activeTab = sessionStorage.getItem("ar_ko_tab") || "study";
-  let activeFilter = sessionStorage.getItem("ar_ko_filter") || "ALL";
-  let qIdx = 0;
-  let score = 0;
-  let answered = false;
+  var CAT_LABEL = {
+    en: { drama: "K-Drama Lines", kpop: "K-Pop & Fandom", daily: "Daily Slang" },
+    ar: { drama: "عبارات الدراما", kpop: "كيبوب وفاندوم", daily: "عامية يومية" }
+  };
 
-  const filterRow = document.getElementById("filterRow");
-  const studyPane = document.getElementById("studyPane");
-  const quizPane = document.getElementById("quizPane");
-  const btnStudy = document.getElementById("btnStudy");
-  const btnQuiz = document.getElementById("btnQuiz");
-  const learnedCount = document.getElementById("learnedCount");
-  const ttsNote = document.getElementById("ttsNote");
+  var T = {
+    en: {
+      brandSub: "한국어 한입 · K-drama & K-pop Korean",
+      heroBadge: "EP. 01–03 · K-DRAMA & K-POP",
+      heroTitle: "Korean you hear in every K-drama",
+      heroSub: "15 lines and slang from dramas, K-pop and daily life. Tap 🔊 to hear it.",
+      learned: "Learned {n} / {t}",
+      tabStudy: "📖 Cards", tabQuiz: "🎯 Quiz", tabVote: "💜 Vote",
+      filterAll: "All", filterDrama: "K-Drama Lines", filterKpop: "K-Pop & Fandom", filterDaily: "Daily Slang",
+      exLabel: "Example", exGloss: "예문",
+      tipLabel: "When to use it",
+      speak: "🔊",
+      doneBtn: "Got it", doneOn: "✓ Learned",
+      ttsNote: "Tap 🔊 on any card to hear the Korean aloud.",
+      quizQ: "Question {n} / {t}",
+      quizResult: "Result",
+      quizScore: "You got {s} / {t} right",
+      praiseTop: "Perfect score. 대박!",
+      quizPraise: "Nice — you're ready for the next episode!",
+      praiseLow: "Watch one more drama, then try again!",
+      next: "Next", seeResult: "See result", retry: "Try again",
+      voteTitle: "Pick the next episode",
+      voteSub: "Vote for the expressions you want next. The top picks go into the next Honeyssue short.",
+      voteBeta: "Beta · your votes are saved in this browser",
+      voteBtn: "Vote", votedBtn: "✓ Voted", votesOne: "1 vote", votesMany: "{n} votes",
+      requestTitle: "Or request your own",
+      requestPlaceholder: "A line you keep hearing in your drama…",
+      requestBtn: "Add",
+      requestEmpty: "Nothing requested on this device yet.",
+      subTitle: "Learn Korean in 30 seconds a day",
+      subSub: "New shorts from real dramas and songs — daily on YouTube",
+      subCta: "Subscribe",
+      footNote: "K-drama & K-pop edition · v2"
+    },
+    ar: {
+      brandSub: "كوري سريع · الكورية من الدراما والكيبوب",
+      heroBadge: "الحلقات ١–٣ · دراما وكيبوب",
+      heroTitle: "الكورية اللي تسمعها في كل دراما",
+      heroSub: "١٥ عبارة من الدراما والكيبوب والحياة اليومية — اضغط 🔊 تسمعها.",
+      learned: "تعلّمت {n} من {t}",
+      tabStudy: "📖 بطاقات", tabQuiz: "🎯 اختبار", tabVote: "💜 تصويت",
+      filterAll: "الكل", filterDrama: "عبارات الدراما", filterKpop: "كيبوب وفاندوم", filterDaily: "عامية يومية",
+      exLabel: "مثال", exGloss: "예문",
+      tipLabel: "متى تستخدمها",
+      speak: "🔊",
+      doneBtn: "حفظتها", doneOn: "✓ تعلّمت",
+      ttsNote: "اضغط 🔊 في أي بطاقة تسمع النطق الكوري.",
+      quizQ: "السؤال {n} من {t}",
+      quizResult: "النتيجة",
+      quizScore: "أجبت صح عن {s} من {t}",
+      praiseTop: "درجة كاملة. 대박!",
+      quizPraise: "جيد — جاهز للحلقة القادمة.",
+      praiseLow: "شاهد حلقة زيادة وأعد الاختبار.",
+      next: "التالي", seeResult: "النتيجة", retry: "أعد الاختبار",
+      voteTitle: "اختر الحلقة القادمة",
+      voteSub: "صوّت للعبارات اللي تبيها في الحلقة القادمة — الأعلى تصويتًا يدخل شورت Honeyssue الجاي.",
+      voteBeta: "تجريبي · أصواتك تنحفظ في هذا المتصفح",
+      voteBtn: "صوّت", votedBtn: "✓ صوّتت", votesOne: "صوت واحد", votesMany: "{n} صوت",
+      requestTitle: "أو اطلب عبارتك",
+      requestPlaceholder: "عبارة تسمعها دايم في مسلسلك…",
+      requestBtn: "أضف",
+      requestEmpty: "ما فيه طلبات على هذا الجهاز بعد.",
+      subTitle: "تعلّم الكورية في ٣٠ ثانية باليوم",
+      subSub: "شورتات جديدة من دراما وأغاني حقيقية — كل يوم على يوتيوب",
+      subCta: "اشترك",
+      footNote: "نسخة الدراما والكيبوب · ٢"
+    }
+  };
+
+  var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+
+  /* ------------------------------------------------------------------
+   *  Small helpers
+   * ------------------------------------------------------------------ */
+  var lang = "en";
+  var activeTab = "study";
+  var activeFilter = "all";
+  var qIdx = 0, score = 0, answered = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function storeGet(key, fallback) {
+    try {
+      var v = localStorage.getItem(key);
+      return v === null ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function storeSet(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+  function sessionGet(key, fallback) {
+    try {
+      var v = sessionStorage.getItem(key);
+      return v === null ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function sessionSet(key, value) {
+    try { sessionStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function num(n) {
+    if (lang !== "ar") return String(n);
+    return String(n).replace(/[0-9]/g, function (d) { return AR_DIGITS.charAt(+d); });
+  }
+  function fill(tpl, vars) {
+    return tpl.replace(/\{(\w+)\}/g, function (m, k) {
+      return Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m;
+    });
+  }
+  function t(key) { return T[lang][key]; }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  var HANGUL_RUN = /[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF]+(?:[ ]+[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF]+)*/g;
+
+  /* Korean words inside Arabic text keep their own direction, so quotes and
+     brackets around them never jump to the wrong side. */
+  function withIso(text) {
+    var safe = String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+    return safe.replace(HANGUL_RUN, function (m) {
+      return '<span class="iso" lang="ko">' + m + "</span>";
+    });
+  }
+
+  function appendRich(parent, text) {
+    parent.insertAdjacentHTML("beforeend", withIso(text));
+    return parent;
+  }
 
   function speakKo(text) {
+    var note = $("ttsNote");
     if (!("speechSynthesis" in window)) {
-      ttsNote.textContent = "이 기기에서는 음성 재생이 지원되지 않아요.";
+      note.textContent = t("ttsNote");
       return;
     }
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "ko-KR";
-    u.rate = 0.88;
-    window.speechSynthesis.speak(u);
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR";
+      u.rate = 0.88;
+      var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      for (var i = 0; i < voices.length; i++) {
+        if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("ko") === 0) {
+          u.voice = voices[i];
+          break;
+        }
+      }
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
   }
 
-  function isLearned(id) {
-    return localStorage.getItem("ar_ko_learned_" + id) === "1";
-  }
+  /* ------------------------------------------------------------------
+   *  Study cards
+   * ------------------------------------------------------------------ */
+  function isLearned(id) { return storeGet("kb_learned_" + id, "0") === "1"; }
 
   function toggleLearned(id) {
-    const next = isLearned(id) ? "0" : "1";
-    localStorage.setItem("ar_ko_learned_" + id, next);
+    storeSet("kb_learned_" + id, isLearned(id) ? "0" : "1");
     renderStudy();
   }
 
-  function updateCount() {
-    const cnt = WORDS.filter((w) => isLearned(w.id)).length;
-    learnedCount.textContent = "완료: " + cnt + " / " + WORDS.length;
+  function updateProgress() {
+    var done = WORDS.filter(function (w) { return isLearned(w.id); }).length;
+    $("learnedCount").textContent = fill(t("learned"), { n: num(done), t: num(WORDS.length) });
+    $("progressFill").style.width = Math.round((done / WORDS.length) * 100) + "%";
   }
 
   function renderFilters() {
-    filterRow.textContent = "";
-    FILTERS.forEach((f) => {
-      const pill = document.createElement("button");
+    var row = $("filterRow");
+    row.textContent = "";
+    var keys = ["all", "drama", "kpop", "daily"];
+    keys.forEach(function (key) {
+      var count = key === "all" ? WORDS.length : WORDS.filter(function (w) { return w.cat === key; }).length;
+      var label = key === "all" ? t("filterAll")
+        : key === "drama" ? t("filterDrama")
+        : key === "kpop" ? t("filterKpop") : t("filterDaily");
+      var pill = el("button", "filter-pill" + (activeFilter === key ? " active" : ""));
       pill.type = "button";
-      pill.className = "filter-pill" + (activeFilter === f.key ? " active" : "");
-      pill.textContent = f.label;
-      pill.addEventListener("click", () => {
-        activeFilter = f.key;
-        sessionStorage.setItem("ar_ko_filter", f.key);
+      pill.appendChild(document.createTextNode(label + " "));
+      var cnt = el("span", "iso", "(" + num(count) + ")");
+      cnt.setAttribute("dir", "ltr");
+      pill.appendChild(cnt);
+      pill.setAttribute("aria-pressed", activeFilter === key ? "true" : "false");
+      pill.addEventListener("click", function () {
+        activeFilter = key;
+        sessionSet("kb_filter", key);
         renderFilters();
         renderStudy();
       });
-      filterRow.appendChild(pill);
+      row.appendChild(pill);
     });
   }
 
   function renderStudy() {
-    updateCount();
-    studyPane.textContent = "";
-    const list = activeFilter === "ALL" ? WORDS : WORDS.filter((w) => w.ep === activeFilter);
-    list.forEach((w) => {
-      const done = isLearned(w.id);
-      const card = document.createElement("div");
-      card.className = "word-card" + (done ? " learned" : "");
+    updateProgress();
+    var pane = $("studyPane");
+    pane.textContent = "";
+    var list = activeFilter === "all" ? WORDS : WORDS.filter(function (w) { return w.cat === activeFilter; });
 
-      const top = document.createElement("div");
-      top.className = "card-top";
+    list.forEach(function (w) {
+      var done = isLearned(w.id);
+      var card = el("div", "word-card" + (done ? " learned" : ""));
 
-      const left = document.createElement("div");
+      var top = el("div", "card-top");
+      var head = el("div", "card-head");
 
-      const epTag = document.createElement("div");
-      epTag.className = "ep-tag";
-      epTag.textContent = w.ep;
+      var badge = el("span", "cat-badge cat-" + w.cat, CAT_LABEL[lang][w.cat]);
+      head.appendChild(badge);
 
-      const ko = document.createElement("div");
-      ko.className = "ko-word";
-      ko.textContent = w.ko;
+      var ko = el("div", "ko-word", w.ko);
+      ko.setAttribute("dir", "ltr");
+      ko.setAttribute("lang", "ko");
+      head.appendChild(ko);
 
-      const rom = document.createElement("div");
-      rom.className = "rom-word";
-      rom.textContent = w.rom;
+      var rom = el("span", "rom-word", w.rom);
+      rom.setAttribute("dir", "ltr");
+      head.appendChild(rom);
 
-      left.appendChild(epTag);
-      left.appendChild(ko);
-      left.appendChild(rom);
-
-      const btns = document.createElement("div");
-      btns.className = "card-btns";
-
-      const speakBtn = document.createElement("button");
+      var btns = el("div", "card-btns");
+      var speakBtn = el("button", "icon-btn", "🔊");
       speakBtn.type = "button";
-      speakBtn.className = "icon-btn";
-      speakBtn.textContent = "🔊";
-      speakBtn.addEventListener("click", () => speakKo(w.ko));
+      speakBtn.setAttribute("aria-label", "Listen: " + w.ko);
+      speakBtn.addEventListener("click", function () { speakKo(w.ko); });
 
-      const doneBtn = document.createElement("button");
+      var doneBtn = el("button", "icon-btn" + (done ? " done" : ""), done ? t("doneOn") : t("doneBtn"));
       doneBtn.type = "button";
-      doneBtn.className = "icon-btn" + (done ? " done" : "");
-      doneBtn.textContent = done ? "✓ 완료" : "체크";
-      doneBtn.addEventListener("click", () => toggleLearned(w.id));
+      doneBtn.setAttribute("aria-pressed", done ? "true" : "false");
+      doneBtn.addEventListener("click", function () { toggleLearned(w.id); });
 
       btns.appendChild(speakBtn);
       btns.appendChild(doneBtn);
-      top.appendChild(left);
+      top.appendChild(head);
       top.appendChild(btns);
 
-      const ar = document.createElement("div");
-      ar.className = "ar-meaning";
-      ar.textContent = w.ar;
+      var meaning = appendRich(el("div", "meaning"), w[lang]);
+      var meaningSub = appendRich(el("div", "meaning-sub"), w[lang + "Sub"]);
 
-      const arSub = document.createElement("div");
-      arSub.className = "ar-sub";
-      arSub.textContent = w.arSub;
-
-      const exBox = document.createElement("div");
-      exBox.className = "ex-box";
-
-      const exLabel = document.createElement("div");
-      exLabel.className = "ex-label";
-      exLabel.textContent = "مثال · 예문";
-
-      const exKoRow = document.createElement("div");
-      exKoRow.className = "ex-ko-row";
-
-      const exKo = document.createElement("div");
-      exKo.className = "ex-ko";
-      exKo.textContent = w.exKo;
-
-      const exSpeak = document.createElement("button");
-      exSpeak.type = "button";
-      exSpeak.className = "icon-btn";
-      exSpeak.textContent = "🔊 예문";
-      exSpeak.addEventListener("click", () => speakKo(w.exKo));
-
-      exKoRow.appendChild(exKo);
-      exKoRow.appendChild(exSpeak);
-
-      const exRom = document.createElement("div");
-      exRom.className = "ex-rom";
-      exRom.textContent = w.exRom;
-
-      const exAr = document.createElement("div");
-      exAr.className = "ex-ar";
-      exAr.textContent = w.exAr;
-
+      var exBox = el("div", "ex-box");
+      var exLabel = el("div", "ex-label");
+      exLabel.appendChild(document.createTextNode(t("exLabel") + " · "));
+      var exGloss = el("span", "iso", t("exGloss"));
+      exGloss.setAttribute("dir", "ltr");
+      exGloss.setAttribute("lang", "ko");
+      exLabel.appendChild(exGloss);
       exBox.appendChild(exLabel);
-      exBox.appendChild(exKoRow);
+
+      var exRow = el("div", "ex-ko-row");
+      var exKo = el("div", "ex-ko", w.exKo);
+      exKo.setAttribute("dir", "ltr");
+      exKo.setAttribute("lang", "ko");
+      var exSpeak = el("button", "icon-btn", "🔊");
+      exSpeak.type = "button";
+      exSpeak.setAttribute("aria-label", "Listen to example");
+      exSpeak.addEventListener("click", function () { speakKo(w.exKo); });
+      exRow.appendChild(exKo);
+      exRow.appendChild(exSpeak);
+
+      var exRom = el("div", "ex-rom", w.exRom);
+      exRom.setAttribute("dir", "ltr");
+      var exTr = appendRich(el("div", "ex-tr"), w["ex" + (lang === "ar" ? "Ar" : "En")]);
+
+      exBox.appendChild(exRow);
       exBox.appendChild(exRom);
-      exBox.appendChild(exAr);
+      exBox.appendChild(exTr);
+
+      var tip = el("div", "tip");
+      tip.appendChild(el("span", "tip-label", t("tipLabel")));
+      appendRich(tip, w["tip" + (lang === "ar" ? "Ar" : "En")]);
 
       card.appendChild(top);
-      card.appendChild(ar);
-      card.appendChild(arSub);
+      card.appendChild(meaning);
+      card.appendChild(meaningSub);
       card.appendChild(exBox);
-      studyPane.appendChild(card);
+      card.appendChild(tip);
+      pane.appendChild(card);
     });
   }
 
+  /* ------------------------------------------------------------------
+   *  Quiz
+   * ------------------------------------------------------------------ */
   function renderQuiz() {
-    quizPane.textContent = "";
-    const box = document.createElement("div");
-    box.className = "quiz-box";
+    var pane = $("quizPane");
+    pane.textContent = "";
+    var box = el("div", "quiz-box");
 
     if (qIdx >= QUIZ.length) {
-      const num = document.createElement("div");
-      num.className = "q-num";
-      num.textContent = "RESULT · 결과";
-
-      const msg = document.createElement("div");
-      msg.className = "q-prompt";
-      msg.textContent = "النتيجة: " + score + " / " + QUIZ.length + " — أحسنت!";
-
-      const retry = document.createElement("button");
+      box.appendChild(el("div", "q-num", t("quizResult")));
+      var scoreBig = el("div", "score-big", num(score) + " / " + num(QUIZ.length));
+      var msg = appendRich(el("div", "q-prompt"), fill(t("quizScore"), { s: num(score), t: num(QUIZ.length) }));
+      var praiseText = score === QUIZ.length ? t("praiseTop")
+        : score >= Math.ceil(QUIZ.length / 2) ? t("quizPraise") : t("praiseLow");
+      var praise = el("div", "q-feedback " + (score >= Math.ceil(QUIZ.length / 2) ? "ok" : "bad"), praiseText);
+      var retry = el("button", "next-btn", t("retry"));
       retry.type = "button";
-      retry.className = "next-btn";
-      retry.textContent = "다시 풀기 · إعادة الاختبار";
-      retry.addEventListener("click", () => {
-        qIdx = 0;
-        score = 0;
-        answered = false;
+      retry.addEventListener("click", function () {
+        qIdx = 0; score = 0; answered = false;
         renderQuiz();
       });
-
-      box.appendChild(num);
+      box.appendChild(scoreBig);
       box.appendChild(msg);
+      box.appendChild(praise);
       box.appendChild(retry);
-      quizPane.appendChild(box);
+      pane.appendChild(box);
       return;
     }
 
-    const q = QUIZ[qIdx];
-    const num = document.createElement("div");
-    num.className = "q-num";
-    num.textContent = "QUESTION " + (qIdx + 1) + " / " + QUIZ.length;
+    var q = QUIZ[qIdx];
+    var ql = q[lang];
 
-    const prompt = document.createElement("div");
-    prompt.className = "q-prompt";
-    prompt.textContent = q.prompt;
+    box.appendChild(el("div", "q-num", fill(t("quizQ"), { n: num(qIdx + 1), t: num(QUIZ.length) })));
+    box.appendChild(appendRich(el("div", "q-prompt"), ql.prompt));
 
-    const opts = document.createElement("div");
-    opts.className = "q-opts";
+    var opts = el("div", "q-opts");
+    var fb = el("div", "q-feedback");
+    fb.setAttribute("aria-live", "polite");
 
-    const fb = document.createElement("div");
-    fb.className = "q-feedback";
-
-    const nextBtn = document.createElement("button");
+    var nextBtn = el("button", "next-btn", qIdx + 1 < QUIZ.length ? t("next") : t("seeResult"));
     nextBtn.type = "button";
-    nextBtn.className = "next-btn";
     nextBtn.style.display = "none";
-    nextBtn.textContent = qIdx + 1 < QUIZ.length ? "다음 문제 · التالي" : "결과 보기 · النتيجة";
-    nextBtn.addEventListener("click", () => {
+    nextBtn.addEventListener("click", function () {
       qIdx += 1;
       answered = false;
       renderQuiz();
     });
 
-    q.options.forEach((o) => {
-      const btn = document.createElement("button");
+    q.options.forEach(function (o) {
+      var btn = el("button", "opt-btn");
       btn.type = "button";
-      btn.className = "opt-btn";
+      var koSpan = el("span", "opt-ko", o.ko);
+      koSpan.setAttribute("dir", "ltr");
+      koSpan.setAttribute("lang", "ko");
+      var romSpan = el("span", "opt-rom", o.rom);
+      romSpan.setAttribute("dir", "ltr");
+      btn.appendChild(koSpan);
+      btn.appendChild(romSpan);
 
-      const left = document.createElement("span");
-      left.textContent = o.ko;
-      const right = document.createElement("span");
-      right.style.fontSize = "13px";
-      right.style.opacity = "0.75";
-      right.textContent = o.rom;
-
-      btn.appendChild(left);
-      btn.appendChild(right);
-
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", function () {
         if (answered) return;
         answered = true;
+        var all = opts.querySelectorAll("button");
+        for (var i = 0; i < all.length; i++) all[i].disabled = true;
         if (o.ok) {
           score += 1;
           btn.classList.add("correct");
-          fb.textContent = "✓ " + q.explain;
+          fb.className = "q-feedback ok";
+          fb.textContent = "";
+          appendRich(fb, "✓ " + ql.explain);
         } else {
           btn.classList.add("wrong");
-          fb.textContent = "✕ " + q.explain;
+          fb.className = "q-feedback bad";
+          fb.textContent = "";
+          appendRich(fb, "✕ " + ql.explain);
+          for (var j = 0; j < q.options.length; j++) {
+            if (q.options[j].ok) all[j].classList.add("correct");
+          }
         }
         speakKo(o.ko);
         nextBtn.style.display = "block";
@@ -779,37 +1322,229 @@
       opts.appendChild(btn);
     });
 
-    box.appendChild(num);
-    box.appendChild(prompt);
     box.appendChild(opts);
     box.appendChild(fb);
     box.appendChild(nextBtn);
-    quizPane.appendChild(box);
+    pane.appendChild(box);
+  }
+
+  /* ------------------------------------------------------------------
+   *  Vote board + requests + subscribe banner
+   * ------------------------------------------------------------------ */
+  function getVotes() {
+    try {
+      var raw = storeGet("kb_votes", "[]");
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function setVotes(arr) { storeSet("kb_votes", JSON.stringify(arr)); }
+
+  function getRequests() {
+    try {
+      var raw = storeGet("kb_requests", "[]");
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function setRequests(arr) { storeSet("kb_requests", JSON.stringify(arr)); }
+
+  function renderVote() {
+    var pane = $("votePane");
+    pane.textContent = "";
+    var votes = getVotes();
+
+    var head = el("div", "vote-head");
+    head.appendChild(el("h2", null, t("voteTitle")));
+    head.appendChild(el("p", null, t("voteSub")));
+    head.appendChild(el("span", "beta-chip", t("voteBeta")));
+    pane.appendChild(head);
+
+    var list = el("div", "vote-list");
+    CANDIDATES.forEach(function (c) {
+      var voted = votes.indexOf(c.id) !== -1;
+      var row = el("div", "vote-row");
+
+      var main = el("div", "vote-main");
+      var ko = el("div", "vote-ko", c.ko);
+      ko.setAttribute("dir", "ltr");
+      ko.setAttribute("lang", "ko");
+      main.appendChild(ko);
+      var mean = el("div", "vote-mean");
+      appendRich(mean, c[lang] + " · ");
+      var romSpan = el("span", "iso", c.rom);
+      romSpan.setAttribute("dir", "ltr");
+      mean.appendChild(romSpan);
+      main.appendChild(mean);
+      row.appendChild(main);
+
+      var col = el("div");
+      var btn = el("button", "vote-btn" + (voted ? " voted" : ""), voted ? t("votedBtn") : "👍 " + t("voteBtn"));
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", voted ? "true" : "false");
+      btn.addEventListener("click", function () {
+        var v = getVotes();
+        var at = v.indexOf(c.id);
+        if (at === -1) v.push(c.id); else v.splice(at, 1);
+        setVotes(v);
+        renderVote();
+      });
+      col.appendChild(btn);
+      if (voted) col.appendChild(el("div", "vote-count", fill(t("votesOne"), {})));
+      row.appendChild(col);
+      list.appendChild(row);
+    });
+    pane.appendChild(list);
+
+    /* requests */
+    var reqBox = el("div", "request-box");
+    reqBox.appendChild(el("h3", null, t("requestTitle")));
+    var form = el("form", "request-form");
+    var input = document.createElement("input");
+    input.type = "text";
+    input.className = "request-input";
+    input.maxLength = 80;
+    input.placeholder = t("requestPlaceholder");
+    input.setAttribute("aria-label", t("requestTitle"));
+    var addBtn = el("button", "request-add", t("requestBtn"));
+    addBtn.type = "submit";
+    form.appendChild(input);
+    form.appendChild(addBtn);
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var text = input.value.trim();
+      if (!text) return;
+      var reqs = getRequests();
+      reqs.unshift(text);
+      setRequests(reqs.slice(0, 20));
+      renderVote();
+    });
+    reqBox.appendChild(form);
+
+    var reqs = getRequests();
+    if (reqs.length === 0) {
+      reqBox.appendChild(el("p", "request-empty", t("requestEmpty")));
+    } else {
+      var ul = el("ul", "request-list");
+      reqs.forEach(function (text, idx) {
+        var li = document.createElement("li");
+        var span = el("span", null, text);
+        span.setAttribute("dir", "auto");
+        var del = el("button", "req-del", "✕");
+        del.type = "button";
+        del.setAttribute("aria-label", "Remove");
+        del.addEventListener("click", function () {
+          var r = getRequests();
+          r.splice(idx, 1);
+          setRequests(r);
+          renderVote();
+        });
+        li.appendChild(span);
+        li.appendChild(del);
+        ul.appendChild(li);
+      });
+      reqBox.appendChild(ul);
+    }
+    pane.appendChild(reqBox);
+
+    /* subscribe banner */
+    var banner = document.createElement("a");
+    banner.className = "sub-banner";
+    banner.href = "https://www.youtube.com/@honeyssue";
+    banner.target = "_blank";
+    banner.rel = "noopener noreferrer";
+    var play = el("div", "sub-play", "▶");
+    var txt = el("div", "sub-text");
+    txt.appendChild(el("div", "sub-title", t("subTitle")));
+    txt.appendChild(el("div", "sub-sub", t("subSub") + " · @honeyssue"));
+    var cta = el("div", "sub-cta", t("subCta") + " ↗");
+    banner.appendChild(play);
+    banner.appendChild(txt);
+    banner.appendChild(cta);
+    pane.appendChild(banner);
+  }
+
+  /* ------------------------------------------------------------------
+   *  Language + tabs
+   * ------------------------------------------------------------------ */
+  function applyLang(next) {
+    lang = next === "ar" ? "ar" : "en";
+    storeSet("kb_lang", lang);
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.body.dir = lang === "ar" ? "rtl" : "ltr";
+
+    $("btnEn").className = "lang-btn" + (lang === "en" ? " active" : "");
+    $("btnEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    $("btnAr").className = "lang-btn" + (lang === "ar" ? " active" : "");
+    $("btnAr").setAttribute("aria-pressed", lang === "ar" ? "true" : "false");
+
+    $("brandSub").textContent = t("brandSub");
+    $("heroBadge").textContent = t("heroBadge");
+    $("heroTitle").textContent = t("heroTitle");
+    $("heroSub").textContent = t("heroSub");
+    $("tabStudy").textContent = t("tabStudy");
+    $("tabQuiz").textContent = t("tabQuiz");
+    $("tabVote").textContent = t("tabVote");
+    $("ttsNote").textContent = t("ttsNote");
+    $("footNote").textContent = t("footNote");
+
+    renderFilters();
+    renderStudy();
+    if (activeTab === "quiz") renderQuiz();
+    if (activeTab === "vote") renderVote();
+    updateProgress();
   }
 
   function setTab(tab) {
     activeTab = tab;
-    sessionStorage.setItem("ar_ko_tab", tab);
-    btnStudy.className = "tab-btn" + (tab === "study" ? " active" : "");
-    btnQuiz.className = "tab-btn" + (tab === "quiz" ? " active" : "");
-    filterRow.style.display = tab === "study" ? "flex" : "none";
-    studyPane.style.display = tab === "study" ? "flex" : "none";
-    quizPane.style.display = tab === "quiz" ? "block" : "none";
+    sessionSet("kb_tab", tab);
+    $("tabStudy").className = "tab-btn" + (tab === "study" ? " active" : "");
+    $("tabStudy").setAttribute("aria-selected", tab === "study" ? "true" : "false");
+    $("tabQuiz").className = "tab-btn" + (tab === "quiz" ? " active" : "");
+    $("tabQuiz").setAttribute("aria-selected", tab === "quiz" ? "true" : "false");
+    $("tabVote").className = "tab-btn" + (tab === "vote" ? " active" : "");
+    $("tabVote").setAttribute("aria-selected", tab === "vote" ? "true" : "false");
+
+    $("filterRow").style.display = tab === "study" ? "flex" : "none";
+    $("studyPane").style.display = tab === "study" ? "flex" : "none";
+    $("quizPane").style.display = tab === "quiz" ? "block" : "none";
+    $("votePane").style.display = tab === "vote" ? "block" : "none";
+
     if (tab === "quiz") renderQuiz();
+    if (tab === "vote") renderVote();
   }
 
-  btnStudy.addEventListener("click", () => setTab("study"));
-  btnQuiz.addEventListener("click", () => setTab("quiz"));
+  $("btnEn").addEventListener("click", function () { if (lang !== "en") applyLang("en"); });
+  $("btnAr").addEventListener("click", function () { if (lang !== "ar") applyLang("ar"); });
+  $("tabStudy").addEventListener("click", function () { setTab("study"); });
+  $("tabQuiz").addEventListener("click", function () { setTab("quiz"); });
+  $("tabVote").addEventListener("click", function () { setTab("vote"); });
 
-  renderFilters();
-  renderStudy();
-  setTab(activeTab);
+  /* ------------------------------------------------------------------
+   *  Boot
+   * ------------------------------------------------------------------ */
+  var savedLang = storeGet("kb_lang", "");
+  var browserLang = (navigator.language || navigator.userLanguage || "").toLowerCase();
+  if (!savedLang) savedLang = browserLang.indexOf("ar") === 0 ? "ar" : "en";
+
+  var savedFilter = sessionGet("kb_filter", "all");
+  if (["all", "drama", "kpop", "daily"].indexOf(savedFilter) === -1) savedFilter = "all";
+  activeFilter = savedFilter;
+
+  var savedTab = sessionGet("kb_tab", "study");
+  if (["study", "quiz", "vote"].indexOf(savedTab) === -1) savedTab = "study";
+
+  applyLang(savedLang);
+  setTab(savedTab);
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(function () {});
     });
   }
+})();
 </script>
 </body>
 </html>
