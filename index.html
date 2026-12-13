@@ -91,6 +91,7 @@
   }
   .brand-ko { font-family: "Jua", "Pretendard", system-ui, sans-serif; }
   .iso { unicode-bidi: isolate; }
+  #footNote { unicode-bidi: isolate; }
   .ex-label .iso { font-weight: 800; letter-spacing: 0; }
 
   /* ---------- top bar ---------- */
@@ -1471,7 +1472,12 @@
     var play = el("div", "sub-play", "▶");
     var txt = el("div", "sub-text");
     txt.appendChild(el("div", "sub-title", t("subTitle")));
-    txt.appendChild(el("div", "sub-sub", t("subSub") + " · @honeyssue"));
+    var subLine = el("div", "sub-sub");
+    subLine.appendChild(document.createTextNode(t("subSub") + " · "));
+    var handle = el("span", "iso", "@honeyssue");
+    handle.setAttribute("dir", "ltr");
+    subLine.appendChild(handle);
+    txt.appendChild(subLine);
     var cta = el("div", "sub-cta", t("subCta") + " ↗");
     banner.appendChild(play);
     banner.appendChild(txt);
