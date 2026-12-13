@@ -91,7 +91,7 @@
   }
   .brand-ko { font-family: "Jua", "Pretendard", system-ui, sans-serif; }
   .iso { unicode-bidi: isolate; }
-  .ex-label .iso { font-weight: 800; }
+  .ex-label .iso { font-weight: 800; letter-spacing: 0; }
 
   /* ---------- top bar ---------- */
   .topbar {
@@ -670,6 +670,10 @@
     font-size: 11px;
   }
   [dir="rtl"] .hero-badge { letter-spacing: 0; }
+  [dir="rtl"] .ko-word,
+  [dir="rtl"] .ex-ko,
+  [dir="rtl"] .vote-ko { text-align: right; }
+  [dir="rtl"] .ex-label .iso { letter-spacing: 0; }
   @media (max-width: 380px) {
     .ko-word { font-size: 26px; }
     .brand-sub { display: none; }
@@ -684,7 +688,7 @@
       <div class="brand-mark">K</div>
       <div>
         <div class="brand-name">K-Bite</div>
-        <div class="brand-sub" id="brandSub">한국어 한입 · K-drama &amp; K-pop Korean</div>
+        <div class="brand-sub" id="brandSub">K-drama &amp; K-pop Korean</div>
       </div>
     </div>
     <div class="lang-switch" role="group" id="langGroup" aria-label="Language">
@@ -714,7 +718,7 @@
   <div id="quizPane" style="display:none;"></div>
   <div id="votePane" style="display:none;"></div>
   <div class="tts-note" id="ttsNote">Tap 🔊 on any card to hear the Korean aloud.</div>
-  <footer><b>K-Bite</b> · 한국어 한입 · <span id="footNote">K-drama &amp; K-pop edition · v2</span></footer>
+  <footer><span class="iso" dir="ltr"><b>K-Bite</b> · 한국어 한입</span> · <span id="footNote">K-drama &amp; K-pop edition · v2</span></footer>
 </div>
 
 <script>
@@ -953,7 +957,7 @@
 
   var T = {
     en: {
-      brandSub: "한국어 한입 · K-drama & K-pop Korean",
+      brandSub: "K-drama & K-pop Korean",
       heroBadge: "EP. 01–03 · K-DRAMA & K-POP",
       heroTitle: "Korean you hear in every K-drama",
       heroSub: "15 lines and slang from dramas, K-pop and daily life. Tap 🔊 to hear it.",
@@ -986,7 +990,7 @@
       footNote: "K-drama & K-pop edition · v2"
     },
     ar: {
-      brandSub: "كوري سريع · الكورية من الدراما والكيبوب",
+      brandSub: "كوري سريع · دراما وكيبوب",
       heroBadge: "الحلقات ١–٣ · دراما وكيبوب",
       heroTitle: "الكورية اللي تسمعها في كل دراما",
       heroSub: "١٥ عبارة من الدراما والكيبوب والحياة اليومية — اضغط 🔊 تسمعها.",
@@ -1379,7 +1383,7 @@
       row.appendChild(main);
 
       var col = el("div");
-      var btn = el("button", "vote-btn" + (voted ? " voted" : ""), voted ? t("votedBtn") : "👍 " + t("voteBtn"));
+      var btn = el("button", "vote-btn" + (voted ? " voted" : ""), voted ? t("votedBtn") : t("voteBtn"));
       btn.type = "button";
       btn.setAttribute("aria-pressed", voted ? "true" : "false");
       btn.addEventListener("click", function () {
