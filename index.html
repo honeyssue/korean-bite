@@ -3838,11 +3838,11 @@
       }
       if (gain) addXp(gain);
       else updateHero();
-      pushProfile();
+      pushProfile().then(function () { if (me.ready) refreshLeaderboard(); });
     }
     battle.xpGain = gain;
     renderBattle();
-    if (me.ready) refreshLeaderboard();
+    if (already && me.ready) refreshLeaderboard();
   }
 
   function startBotBattle() {
@@ -4064,7 +4064,7 @@
     box.appendChild(el("div", "q-num", fill(t("btQuestion"), { n: num(battle.idx + 1), t: num(BATTLE_Q) })));
 
     var timerRow = el("div", "q-timer");
-    var tNum = el("span", "q-time-num", num(((battle.endsAt - Date.now()) / 1000).toFixed(1)) + "s");
+    var tNum = el("span", "q-time-num", num(Math.max(0, (battle.endsAt - Date.now()) / 1000).toFixed(1)) + "s");
     tNum.id = "bTimeNum";
     tNum.setAttribute("dir", "ltr");
     var track = el("div", "q-time-track");
